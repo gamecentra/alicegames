@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0756b9">
+  <meta name="description" content="ALICE GAMES - Top Up Game dan Entertainment">
+  <title>ALICE GAMES</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="data.js"></script>
+  <script defer src="supabase.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <button class="brand" onclick="Alice.navigate('home')">
+      <img src="assets/logo/logo.jpg" alt="Alice Games">
+      <span>ALICE GAMES</span>
+    </button>
+
+    <div class="header-actions">
+      <button id="searchButton" aria-label="Cari">⌕</button>
+      <span class="flag">🇮🇩</span>
+      <button id="menuButton" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div id="searchPanel" class="search-panel hidden">
+    <input id="searchInput" type="search"
+      placeholder="Cari game atau entertainment...">
+    <button id="closeSearch">✕</button>
+  </div>
+
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <b>MENU ALICE GAMES</b>
+      <button id="closeDrawer">✕</button>
+    </div>
+    <button data-route="home">Halaman Utama</button>
+    <button data-route="category:mobile">Mobile Game</button>
+    <button data-route="category:pc">PC Game</button>
+    <button data-route="category:entertainment">Entertainment</button>
+    <button data-route="history">Riwayat Transaksi</button>
+    <button data-route="account">Akun</button>
+  </aside>
+
+  <main id="app"></main>
+
+  <nav class="bottom-nav">
+    <button data-route="home">
+      <span>⌂</span>
+      HALAMAN
+    </button>
+
+    <button data-route="category:mobile">
+      <span>🎮</span>
+      GAME
+    </button>
+
+    <button data-route="history">
+      <span>▤</span>
+      RIWAYAT
+    </button>
+
+    <button data-route="account">
+      <span>♙</span>
+      AKUN
+    </button>
+  </nav>
+
+  <a class="floating-wa"
+     href="https://wa.me/6283130951231"
+     target="_blank"
+     rel="noopener"
+     aria-label="Customer Service">
+    ☎
+  </a>
+
+  <div id="toast" class="toast"></div>
+  <div id="notifications" class="notifications"></div>
+
+</div>
+
+</body>
+</html>
