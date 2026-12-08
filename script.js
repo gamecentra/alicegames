@@ -1,38 +1,529 @@
+// ==========================================
+// ALICE GAMES - SCRIPT
+// ==========================================
 
-/* =========================================
-   ALICE GAMES - MAIN APPLICATION
-========================================= */
+// WHATSAPP
+const WHATSAPP_ALICE = "628818238236";
+const WHATSAPP_HELP = "6283130951231";
 
-(() => {
-"use strict";
+// TIKTOK
+const TIKTOK_ALICE = "https://tiktok.com/@lyxscz3";
 
-const $ = (selector, root = document) =>
-  root.querySelector(selector);
+// ==========================================
+// KODE DISKON
+// EDIT DI BAGIAN INI
+// ==========================================
 
-const $$ = (selector, root = document) =>
-  [...root.querySelectorAll(selector)];
+const DISCOUNT_CODES = {
+  // Contoh:
+  // "KODEKAMU": 10,
+  // "DISKON20": 20
+};
 
-const app = $("#app");
+// ==========================================
+// DATA WEBSITE
+// ==========================================
 
-const config = window.ALICE_CONFIG;
-const products = window.ALICE_PRODUCTS;
+const PRODUCTS = [
 
-let selectedProduct = null;
-let selectedGroup = null;
+  {
+    id: "mobile-legends",
+    name: "Mobile Legends",
+    category: "game",
+    image: "assets/game/mobile legends.jpg",
+    description: "Top Up Mobile Legends Bang Bang",
+
+    inputFields: [
+      {
+        id: "gameId",
+        label: "User ID",
+        placeholder: "Masukkan User ID",
+        required: true
+      },
+      {
+        id: "zoneId",
+        label: "Zone ID",
+        placeholder: "Masukkan Zone ID",
+        required: true
+      }
+    ],
+
+    categories: [
+
+      {
+        name: "DIAMOND",
+        products: [
+          ["5 Diamonds", 1675],
+          ["10 Diamonds", 3479],
+          ["12 Diamonds", 3859],
+          ["19 Diamonds", 6241],
+          ["28 Diamonds", 9209],
+          ["44 Diamonds", 13953],
+          ["54 Diamonds", 16595],
+          ["59 Diamonds", 17674],
+          ["71 Diamonds", 22465],
+          ["74 Diamonds", 23450],
+          ["85 Diamonds", 26418],
+          ["88 Diamonds", 27406],
+          ["110 Diamonds", 33235],
+          ["113 Diamonds", 35344],
+          ["128 Diamonds", 42685],
+          ["148 Diamonds", 48816],
+          ["170 Diamonds", 52563],
+          ["176 Diamonds", 58684],
+          ["184 Diamonds", 62276],
+          ["222 Diamonds", 74898],
+          ["240 Diamonds", 74016],
+          ["258 Diamonds", 86804],
+          ["277 Diamonds", 86357],
+          ["284 Diamonds", 87399],
+          ["296 Diamonds", 90832],
+          ["301 Diamonds", 95186],
+          ["305 Diamonds", 101230],
+          ["333 Diamonds", 104480],
+          ["346 Diamonds", 108827],
+          ["356 Diamonds", 112387],
+          ["370 Diamonds", 113783],
+          ["384 Diamonds", 117598],
+          ["408 Diamonds", 124398],
+          ["424 Diamonds", 128917],
+          ["452 Diamonds", 147732],
+          ["518 Diamonds", 170076],
+          ["845 Diamonds", 273549],
+          ["875 Diamonds", 280042],
+          ["938 Diamonds", 300598],
+          ["966 Diamonds", 314324],
+          ["1045 Diamonds", 316339],
+          ["1136 Diamonds", 367682],
+          ["1159 Diamonds", 376696],
+          ["1443 Diamonds", 465383],
+          ["1506 Diamonds", 485939],
+          ["1704 Diamonds", 549023],
+          ["2010 Diamonds", 574729],
+          ["2232 Diamonds", 694051],
+          ["2380 Diamonds", 737049],
+          ["2578 Diamonds", 801494],
+          ["2625 Diamonds", 816651],
+          ["3453 Diamonds", 1080536],
+          ["3738 Diamonds", 1172116],
+          ["4020 Diamonds", 1235306],
+          ["4588 Diamonds", 1228269],
+          ["4830 Diamonds", 1332469],
+          ["5398 Diamonds", 1629501],
+          ["6030 Diamonds", 1850469],
+          ["6840 Diamonds", 2068318],
+          ["8040 Diamonds", 2470672],
+          ["9660 Diamonds", 2896320],
+          ["10050 Diamonds", 2678670],
+          ["14490 Diamonds", 4339480],
+          ["16080 Diamonds", 4931224],
+          ["18090 Diamonds", 5666317],
+          ["19320 Diamonds", 5782040],
+          ["20100 Diamonds", 6161530],
+          ["21330 Diamonds", 6397793],
+          ["23340 Diamonds", 7012948],
+          ["24150 Diamonds", 7225380],
+          ["26160 Diamonds", 7840953],
+          ["28170 Diamonds", 8456106]
+        ]
+      },
+
+      {
+        name: "WEEKLY DIAMONDS PASS & BUNDLE",
+        products: [
+          ["Weekly Diamond Pass", 30490],
+          ["Weekly Diamond Pass x2", 62990],
+          ["Weekly Diamond Pass x3", 93990],
+          ["Weekly Elite Bundle", 17317],
+          ["Monthly Epic Bundle", 84884]
+        ]
+      },
+
+      {
+        name: "2X RECHARGE BONUS",
+        products: [
+          ["100 Diamonds (50+50)", 17317],
+          ["300 Diamonds (150+150)", 50751],
+          ["500 Diamonds (250+250)", 84884],
+          ["1000 Diamonds (500+500)", 169759]
+        ]
+      },
+
+      {
+        name: "TOP UP GLOBAL",
+        products: [
+          ["Weekly Diamond Pass", 36551],
+          ["Weekly Diamond Pass", 40141],
+          ["Twilight Pass", 175318],
+          ["Twilight Pass", 203960],
+          ["11 Diamonds", 3520],
+          ["22 Diamonds", 6939],
+          ["70 Diamonds", 23616],
+          ["223 Diamonds", 69401],
+          ["336 Diamonds", 103600],
+          ["570 Diamonds", 176002],
+          ["1163 Diamonds", 347000],
+          ["2398 Diamonds", 694004],
+          ["6042 Diamonds", 1715008],
+          ["140 Diamonds", 46685],
+          ["Weekly Elite Bundle", 17317],
+          ["Monthly Epic Bundle", 84884]
+        ]
+      },
+
+      {
+        name: "STARLIGHT GIF 7H",
+        products: [
+          ["STARLIGHT BIASA ( GIF 7HARI )", 40000],
+          ["STARLIGHT PREMIUM ( GIF 7 HARI )", 96000]
+        ]
+      }
+
+    ]
+  },
+
+     {
+    id: "valorant",
+    name: "Valorant",
+    category: "pc",
+    image: "assets/game-pc/valorant.jpg",
+    description: "Top Up Valorant Points",
+
+    inputFields: [
+      {
+        id: "riotId",
+        label: "Riot ID",
+        placeholder: "Masukkan Riot ID",
+        required: true
+      },
+      {
+        id: "riotTag",
+        label: "Tagline",
+        placeholder: "Masukkan Tagline",
+        required: true
+      }
+    ],
+
+    categories: [
+      {
+        name: "VP",
+        products: [
+          ["475 VP", 53219],
+          ["1.000 VP", 105939],
+          ["1.475 VP", 158659],
+          ["2.050 VP", 211378],
+          ["2.525 VP", 264097],
+          ["3.050 VP", 316817],
+          ["3.650 VP", 366713],
+          ["4.125 VP", 419432],
+          ["4.650 VP", 472151],
+          ["5.350 VP", 526753],
+          ["5.700 VP", 577590],
+          ["5.825 VP", 579473],
+          ["6.350 VP", 632192],
+          ["7.300 VP", 732924],
+          ["7.400 VP", 737632],
+          ["9.000 VP", 892966],
+          ["11.000 VP", 1035120],
+          ["11.475 VP", 1087839],
+          ["12.000 VP", 1140559],
+          ["13.050 VP", 1245998],
+          ["14.650 VP", 1401333],
+          ["15.100 VP", 1456876],
+          ["16.350 VP", 1561373],
+          ["16.700 VP", 1612210],
+          ["18.300 VP", 1767544],
+          ["20.000 VP", 1927586],
+          ["22.000 VP", 2069740]
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "wetv",
+    name: "WeTV",
+    category: "entertainment",
+    image: "assets/entertainment/wetv.jpg",
+    description: "Langganan WeTV VIP",
+
+    inputFields: [
+      {
+        id: "emailGame",
+        label: "Email Akun WeTV",
+        placeholder: "Masukkan email WeTV",
+        type: "email",
+        required: true
+      }
+    ],
+
+    categories: [
+      {
+        name: "VIP",
+        products: [
+          ["12 Months VIP", 476200]
+        ]
+      }
+    ]
+  },
+
+  // GAME LAIN BISA DITAMBAHKAN DI SINI
+  // Contoh struktur:
+  //
+  // {
+  //   id: "nama-game",
+  //   name: "Nama Game",
+  //   category: "game",
+  //   image: "assets/game/nama-game.jpg",
+  //   inputFields: [],
+  //   categories: []
+  // }
+
+];
+
+// ==========================================
+// STATE WEBSITE
+// ==========================================
+
+let currentProduct = null;
+let currentCategory = null;
 let selectedItem = null;
-let customerData = {};
-let currentDiscount = null;
+let currentDiscount = 0;
+let currentOrder = null;
+
 let bannerIndex = 0;
-let searchResults = null;
+let bannerTimer = null;
 
+let currentPage = "home";
 
-/* =========================================
-   HELPERS
-========================================= */
+// ==========================================
+// FORMAT RUPIAH
+// ==========================================
 
-function rupiah(value) {
-  return formatRupiah(value);
+function formatRupiah(number) {
+  return "Rp" + Number(number).toLocaleString("id-ID");
 }
+
+// ==========================================
+// TOAST NOTIFICATION
+// ==========================================
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// ==========================================
+// NAVIGASI
+// ==========================================
+
+function navigate(page) {
+  const pages = [
+    "home",
+    "detail",
+    "checkout",
+    "history",
+    "account",
+    "settings",
+    "privacy",
+    "login",
+    "register"
+  ];
+
+  if (!pages.includes(page)) return;
+
+  document.querySelectorAll(".page").forEach(element => {
+    element.classList.remove("active");
+  });
+
+  const target = document.getElementById(page + "Page");
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  currentPage = page;
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (page === "home") {
+    document.querySelectorAll(".nav-item")[0].classList.add("active");
+  }
+
+  if (page === "history") {
+    document.querySelectorAll(".nav-item")[1].classList.add("active");
+    loadHistory();
+  }
+
+  if (page === "account") {
+    document.querySelectorAll(".nav-item")[2].classList.add("active");
+    loadAccount();
+  }
+
+  if (page === "settings") {
+    loadAccount();
+  }
+
+  if (page === "login" || page === "register") {
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
+    });
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+
+  closeMenu();
+}
+
+// ==========================================
+// MENU SAMPING
+// ==========================================
+
+function toggleMenu() {
+  document.getElementById("sideMenu").classList.toggle("show");
+  document.getElementById("menuOverlay").classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("sideMenu").classList.remove("show");
+  document.getElementById("menuOverlay").classList.remove("show");
+}
+
+// ==========================================
+// TOMBOL TIKTOK DAN WHATSAPP
+// ==========================================
+
+function openTikTok() {
+  window.open(TIKTOK_ALICE, "_blank");
+}
+
+function openWhatsApp() {
+  window.open(
+    "https://wa.me/" + WHATSAPP_HELP,
+    "_blank"
+  );
+}
+
+// ==========================================
+// BANNER SLIDE OTOMATIS 3 DETIK
+// ==========================================
+
+function initBanner() {
+  const banners = document.querySelectorAll(".banner");
+  const dots = document.getElementById("bannerDots");
+
+  if (!banners.length || !dots) return;
+
+  dots.innerHTML = "";
+
+  banners.forEach((banner, index) => {
+    const dot = document.createElement("span");
+
+    dot.className = "banner-dot";
+    if (index === 0) dot.classList.add("active");
+
+    dots.appendChild(dot);
+  });
+
+  function showBanner(index) {
+    bannerIndex = index;
+
+    banners.forEach((banner, i) => {
+      banner.classList.toggle("active", i === index);
+    });
+
+    dots.querySelectorAll(".banner-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  clearInterval(bannerTimer);
+
+  bannerTimer = setInterval(() => {
+    bannerIndex = (bannerIndex + 1) % banners.length;
+    showBanner(bannerIndex);
+  }, 3000);
+}
+
+// ==========================================
+// TAMPILKAN PRODUK
+// ==========================================
+
+function renderCatalog() {
+  const grids = {
+    game: document.getElementById("gameGrid"),
+    pc: document.getElementById("pcGrid"),
+    entertainment: document.getElementById("entertainmentGrid")
+  };
+
+  Object.values(grids).forEach(grid => {
+    grid.innerHTML = "";
+  });
+
+  PRODUCTS.forEach(product => {
+    const grid = grids[product.category];
+
+    if (!grid) return;
+
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    card.innerHTML = `
+      <img src="${escapeHTML(product.image)}"
+        alt="${escapeHTML(product.name)}"
+        onerror="this.src='assets/logo/logo.png'">
+
+      <h3>${escapeHTML(product.name)}</h3>
+      <p>${escapeHTML(product.description || "Pilih produk")}</p>
+    `;
+
+    card.addEventListener("click", () => {
+      openProduct(product.id);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// ==========================================
+// PENCARIAN PRODUK
+// ==========================================
+
+function searchProducts() {
+  const keyword = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
+
+  const grids = [
+    document.getElementById("gameGrid"),
+    document.getElementById("pcGrid"),
+    document.getElementById("entertainmentGrid")
+  ];
+
+  grids.forEach(grid => {
+    Array.from(grid.children).forEach(card => {
+      const name = card.querySelector("h3").textContent.toLowerCase();
+
+      card.style.display = name.includes(keyword) ? "" : "none";
+    });
+  });
+}
+
+// ==========================================
+// KEAMANAN TEKS HTML
+// ==========================================
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -40,1467 +531,801 @@ function escapeHTML(value) {
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#39;"
+    "'": "&#039;"
   })[char]);
 }
 
-function toast(message) {
-  const element = $("#toast");
+// ==========================================
+// BUKA DETAIL PRODUK
+// ==========================================
 
-  element.textContent = message;
-  element.classList.add("show");
+function openProduct(productId) {
+  const product = PRODUCTS.find(item => item.id === productId);
 
-  setTimeout(() => {
-    element.classList.remove("show");
-  }, 2800);
+  if (!product) return;
+
+  currentProduct = product;
+  currentCategory = 0;
+  selectedItem = null;
+  currentDiscount = 0;
+
+  renderProductDetail();
+  navigate("detail");
 }
 
-function getProduct(id) {
-  return products.find(item => item.id === id);
-}
+// ==========================================
+// RENDER DETAIL PRODUK
+// ==========================================
 
-function getCategory(category) {
-  return products.filter(item => item.category === category);
-}
+function renderProductDetail() {
+  const container = document.getElementById("gameDetail");
 
-function navigate(route, replace = false) {
-  const hash = "#" + route;
+  const product = currentProduct;
 
-  if (replace) {
-    history.replaceState({ route }, "", hash);
-  } else if (location.hash !== hash) {
-    history.pushState({ route }, "", hash);
-  }
+  if (!product) return;
 
-  render(route);
-}
+  container.innerHTML = `
+    <div class="detail-container">
 
-function back() {
-  if (history.state?.route || history.length > 1) {
-    history.back();
-  } else {
-    navigate("home", true);
-  }
-}
+      <div class="detail-banner">
+        <img src="${escapeHTML(product.image)}"
+          onerror="this.src='assets/logo/logo.png'">
 
-function pageTitle(title) {
-  return `
-    <div class="page-title">
-      <button class="back-button" data-back>‹</button>
-      <h2>${escapeHTML(title)}</h2>
-    </div>
-  `;
-}
-
-function imageHTML(src, name) {
-  return `
-    <img
-      src="${escapeHTML(src)}"
-      alt="${escapeHTML(name)}"
-      onerror="this.style.opacity='0.2'"
-    >
-  `;
-}
-
-
-/* =========================================
-   PRODUCT CARD
-========================================= */
-
-function productCard(product) {
-  return `
-    <button class="product-card"
-      data-product="${escapeHTML(product.id)}">
-
-      ${imageHTML(product.image, product.name)}
-
-      <strong>${escapeHTML(product.name)}</strong>
-
-      <small>
-        ${product.category === "pc"
-          ? "PC Game"
-          : product.category === "entertainment"
-          ? "Entertainment"
-          : "Mobile Game"}
-      </small>
-
-    </button>
-  `;
-}
-
-
-/* =========================================
-   HOME
-========================================= */
-
-function homePage() {
-
-  const banners = [
-    "assets/banner/banner1.jpg",
-    "assets/banner/banner2.jpg",
-    "assets/banner/banner3.jpg",
-    "assets/banner/banner4.jpg",
-    "assets/banner/banner5.jpg"
-  ];
-
-  const currentBanner = banners[bannerIndex];
-
-  const banner = `
-    <div class="banner">
-
-      <img
-        src="${currentBanner}"
-        alt="Banner Alice Games"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.style.display='flex';
-        "
-      >
-
-      <div class="banner-placeholder"
-        style="display:none">
-
-        <h1>ALICE GAMES</h1>
-        <p>Top Up Game & Entertainment</p>
-
+        <div>
+          <h2>${escapeHTML(product.name)}</h2>
+          <p>${escapeHTML(product.description || "")}</p>
+        </div>
       </div>
 
-      <div class="banner-dots">
-        ${banners.map((_, index) => `
-          <span class="${index === bannerIndex ? "active" : ""}">
-          </span>
-        `).join("")}
-      </div>
-
-    </div>
-  `;
-
-  const announcement = `
-    <div class="announcement">
-      <b>📢 INFO</b>
-      <span>
-        Selamat datang di ALICE GAMES.
-        Nikmati layanan top up game dan entertainment.
-      </span>
-    </div>
-  `;
-
-  const categories = [
-    ["mobile", "Mobile Game"],
-    ["pc", "PC Game"],
-    ["entertainment", "Entertainment"]
-  ];
-
-  return `
-    ${banner}
-    ${announcement}
-
-    ${categories.map(([key, title]) => {
-
-      const list = getCategory(key);
-
-      return `
-        <section class="section">
-
-          <div class="section-header">
-
-            <h2>${title}</h2>
-
-            <button
-              class="see-all"
-              data-route="category:${key}">
-              LIHAT SEMUA →
-            </button>
-
-          </div>
-
-          ${list.length ? `
-            <div class="product-grid">
-              ${list.slice(0, 6).map(productCard).join("")}
-            </div>
-          ` : `
-            <div class="panel empty">
-              Belum ada produk di kategori ini.
-            </div>
-          `}
-
-        </section>
-      `;
-
-    }).join("")}
-  `;
-}
-
-
-/* =========================================
-   CATEGORY
-========================================= */
-
-function categoryPage(category) {
-
-  const names = {
-    mobile: "Mobile Game",
-    pc: "PC Game",
-    entertainment: "Entertainment"
-  };
-
-  const list = getCategory(category);
-
-  return `
-    ${pageTitle(names[category] || "Produk")}
-
-    ${list.length ? `
-      <div class="product-grid">
-        ${list.map(productCard).join("")}
-      </div>
-    ` : `
-      <div class="panel empty">
-        Produk belum tersedia.
-      </div>
-    `}
-  `;
-}
-
-
-/* =========================================
-   PRODUCT DETAIL
-========================================= */
-
-function detailPage(id) {
-
-  const product = getProduct(id);
-
-  if (!product) {
-    return `
-      ${pageTitle("Produk")}
-      <div class="panel empty">Produk tidak ditemukan.</div>
-    `;
-  }
-
-  if (selectedProduct?.id !== id) {
-    selectedProduct = product;
-    selectedGroup = product.groups?.[0] || null;
-    selectedItem = null;
-    customerData = {};
-  }
-
-  const fields = (product.inputFields || [])
-    .map(field => `
-      <div class="field">
-
-        <label>
-          ${escapeHTML(field.label)}
-          ${field.required ? "*" : ""}
-        </label>
-
-        <input
-          data-field="${escapeHTML(field.key)}"
-          placeholder="${escapeHTML(field.placeholder || "")}"
-          value="${escapeHTML(customerData[field.key] || "")}"
-        >
-
-      </div>
-    `).join("");
-
-  const groups = product.groups || [];
-
-  const groupButtons = groups.map(group => `
-    <button
-      class="pill ${selectedGroup?.id === group.id ? "active" : ""}"
-      data-group="${escapeHTML(group.id)}">
-
-      ${escapeHTML(group.name)}
-
-    </button>
-  `).join("");
-
-  const items = selectedGroup?.products || [];
-
-  const itemButtons = items.map(item => `
-    <button
-      class="price-card ${selectedItem?.id === item.id ? "active" : ""}"
-      data-item="${escapeHTML(item.id)}">
-
-      <strong>${escapeHTML(item.name)}</strong>
-
-      <small>${rupiah(item.price)}</small>
-
-      ${item.note ? `
-        <small>${escapeHTML(item.note)}</small>
-      ` : ""}
-
-    </button>
-  `).join("");
-
-  return `
-    ${pageTitle(product.name)}
-
-    <div class="panel">
-
-      ${imageHTML(product.image, product.name)}
-
-      <h2 style="margin-top:12px">
-        ${escapeHTML(product.name)}
-      </h2>
-
-      <p class="muted">
-        ${escapeHTML(product.description || "")}
-      </p>
-
-      ${fields}
-
-      <p class="muted">
-        Pastikan ID akun benar sebelum melakukan pembayaran.
-      </p>
-
-    </div>
-
-    <div class="panel">
-
-      <b>Pilih Kategori</b>
-
-      <div class="pill-row">
-        ${groupButtons}
-      </div>
-
-    </div>
-
-    <div class="panel">
-
-      <b>Pilih Nominal</b>
-
-      <div class="price-grid">
-
-        ${itemButtons || `
-          <div class="empty">
-            Nominal belum dimasukkan ke data.js.
-          </div>
-        `}
-
-      </div>
-
-    </div>
-
-    <button class="primary-button" id="continueCheckout">
-      LANJUT PEMBAYARAN
-    </button>
-  `;
-}
-
-
-/* =========================================
-   DISCOUNT VALIDATION
-========================================= */
-
-function validateDiscount(code) {
-
-  const now = Date.now();
-
-  const discount = config.DISCOUNTS.find(item =>
-    item.enabled &&
-    item.code.toUpperCase() === code.toUpperCase()
-  );
-
-  if (!discount) {
-    return { error: "Kode diskon tidak valid." };
-  }
-
-  if (discount.start &&
-      now < new Date(discount.start).getTime()) {
-    return { error: "Kode diskon belum aktif." };
-  }
-
-  if (discount.end &&
-      now > new Date(discount.end).getTime()) {
-    return { error: "Kode diskon sudah kedaluwarsa." };
-  }
-
-  return { discount };
-}
-
-function calculateDiscount(discount, price) {
-
-  if (!discount) return 0;
-
-  if (discount.type === "percent") {
-    return Math.min(
-      price,
-      Math.floor(price * discount.value / 100)
-    );
-  }
-
-  return Math.min(price, Number(discount.value));
-}
-
-
-/* =========================================
-   CHECKOUT
-========================================= */
-
-function checkoutPage() {
-
-  if (!selectedProduct || !selectedItem) {
-    return `${pageTitle("Checkout")}
-      <div class="panel empty">
-        Silakan pilih produk terlebih dahulu.
-      </div>`;
-  }
-
-  const price = Number(selectedItem.price);
-  const discount = calculateDiscount(currentDiscount, price);
-  const total = price - discount;
-
-  const fields = (selectedProduct.inputFields || [])
-    .map(field => `
-      <div class="history-item">
-        ${escapeHTML(field.label)}
-        <b>${escapeHTML(customerData[field.key] || "-")}</b>
-      </div>
-    `).join("");
-
-  return `
-    ${pageTitle("Ringkasan Pesanan")}
-
-    <div class="panel">
-
-      <h3>Detail Pesanan</h3>
-
-      <div class="history-item">
-        Game
-        <b>${escapeHTML(selectedProduct.name)}</b>
-      </div>
-
-      <div class="history-item">
-        Produk
-        <b>${escapeHTML(selectedItem.name)}</b>
-      </div>
-
-      ${fields}
-
-      <div class="history-item">
-        Harga
-        <b>${rupiah(price)}</b>
-      </div>
-
-      <div class="history-item">
-        Diskon
-        <b id="discountAmount">-${rupiah(discount)}</b>
-      </div>
-
-      <div class="history-item">
-        <h3>Total Pembayaran</h3>
-        <h3 id="totalAmount">${rupiah(total)}</h3>
-      </div>
-
-    </div>
-
-    <div class="panel">
-
-      <b>Kode Diskon</b>
-
-      <div style="display:flex;gap:8px;margin-top:10px">
-
-        <input
-          id="discountInput"
-          placeholder="Masukkan kode diskon"
-          style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px"
-        >
-
-        <button
-          class="secondary-button"
-          id="applyDiscount">
-          PAKAI
+      <section class="form-section">
+        <h3>1. Isi Data Akun</h3>
+
+        <div id="dynamicInputs"></div>
+
+        <p class="input-warning">
+          ⚠️ Pastikan data akun yang kamu masukkan sudah benar.
+          Jangan sampai salah memasukkan ID, server, atau email.
+          Kesalahan data dapat menyebabkan pesanan tidak diproses
+          dengan benar.
+        </p>
+      </section>
+
+      <section class="form-section">
+        <h3>2. Informasi Kontak</h3>
+
+        <label>Nomor WhatsApp</label>
+        <input id="customerPhone" type="tel"
+          placeholder="08xxxxxxxxxx">
+
+        <label>Email (Opsional)</label>
+        <input id="customerEmail" type="email"
+          placeholder="Email aktif kamu (opsional)">
+      </section>
+
+      <section class="form-section">
+        <h3>3. Kode Diskon</h3>
+
+        <input id="discountInput"
+          placeholder="Masukkan kode diskon">
+
+        <button class="primary-btn"
+          onclick="applyDiscount()">
+          Gunakan Kode Diskon
         </button>
 
-      </div>
+        <p id="discountMessage" class="input-warning"></p>
+      </section>
 
-      <p id="discountMessage" class="muted"></p>
+      <section class="form-section">
+        <h3>4. Pilih Kategori</h3>
 
-    </div>
+        <div class="category-tabs" id="categoryTabs"></div>
 
-    <div class="panel">
+        <div class="price-grid" id="priceGrid"></div>
+      </section>
 
-      <b>Pembayaran QRIS</b>
-
-      <p class="muted">
-        Scan QRIS resmi ALICE GAMES.
-      </p>
-
-      <img
-        src="${escapeHTML(config.PAYMENT.QR_IMAGE)}"
-        alt="QRIS Alice Games"
-        style="width:100%;max-width:240px;display:block;margin:15px auto"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
-      >
-
-      <p class="muted"
-        style="display:none;text-align:center">
-        QRIS belum tersedia. Tambahkan file QR asli.
-      </p>
-
-      <p class="muted">
-        Batas pembayaran:
-        ${config.PAYMENT.EXPIRE_MINUTES} menit.
-      </p>
+      <button class="primary-btn" onclick="goCheckout()">
+        Lanjut Pembayaran
+      </button>
 
     </div>
-
-    <button class="primary-button" id="createOrder">
-      BUAT PESANAN
-    </button>
   `;
+
+  renderDynamicInputs();
+  renderCategories();
 }
 
+// ==========================================
+// FORMULIR SESUAI GAME
+// ==========================================
 
-/* =========================================
-   ORDER CREATION
-========================================= */
+function renderDynamicInputs() {
+  const container = document.getElementById("dynamicInputs");
 
-function generateOrderCode() {
+  container.innerHTML = "";
 
-  return "AG" +
-    Date.now().toString().slice(-9) +
-    Math.random().toString(36).slice(2, 5).toUpperCase();
+  currentProduct.inputFields.forEach(field => {
+    const wrapper = document.createElement("div");
 
+    wrapper.innerHTML = `
+      <label>${escapeHTML(field.label)}</label>
+
+      <input
+        id="input_${escapeHTML(field.id)}"
+        type="${escapeHTML(field.type || "text")}"
+        placeholder="${escapeHTML(field.placeholder)}"
+        ${field.required ? "required" : ""}
+      >
+    `;
+
+    container.appendChild(wrapper);
+  });
 }
 
-async function createOrder() {
+// ==========================================
+// KATEGORI PRODUK
+// ==========================================
 
-  if (!selectedProduct || !selectedItem) {
-    return toast("Produk belum dipilih.");
-  }
+function renderCategories() {
+  const tabs = document.getElementById("categoryTabs");
 
-  const orderCode = generateOrderCode();
+  tabs.innerHTML = "";
 
-  const order = {
-    order_code: orderCode,
-    product_id: selectedProduct.id,
-    item_id: selectedItem.id,
-    product_name:
-      selectedProduct.name + " - " + selectedItem.name,
-    customer_data: customerData,
-    discount_code: currentDiscount?.code || null
-  };
+  currentProduct.categories.forEach((category, index) => {
+    const button = document.createElement("button");
 
-  try {
+    button.className = "category-tab";
+    button.textContent = category.name;
 
-    const result = await AliceDB.createOrder(order);
-
-    const saved = result.order || result;
-
-    const guestSecret = result.lookup_secret || null;
-
-    if (!saved.order_code) {
-      throw new Error("Respons pesanan tidak valid.");
+    if (index === currentCategory) {
+      button.classList.add("active");
     }
 
-    if (guestSecret) {
-      localStorage.setItem(
-        "alice_guest_" + saved.order_code,
-        guestSecret
-      );
-    }
-
-    const localOrders = JSON.parse(
-      localStorage.getItem("alice_recent_orders") || "[]"
-    );
-
-    localOrders.unshift({
-      order_code: saved.order_code,
-      product_name: order.product_name,
-      total: saved.total,
-      status: saved.status,
-      created_at: new Date().toISOString(),
-      lookup_secret: guestSecret
+    button.addEventListener("click", () => {
+      currentCategory = index;
+      selectedItem = null;
+      renderCategories();
     });
 
-    localStorage.setItem(
-      "alice_recent_orders",
-      JSON.stringify(localOrders.slice(0, 30))
-    );
+    tabs.appendChild(button);
+  });
 
-    showOrderSuccess(saved, guestSecret);
-
-  } catch (error) {
-
-    console.error(error);
-
-    toast(error.message || "Gagal membuat pesanan.");
-
-  }
+  renderPrices();
 }
 
+// ==========================================
+// PILIH NOMINAL
+// ==========================================
 
-/* =========================================
-   SUCCESS ORDER
-========================================= */
+function renderPrices() {
+  const grid = document.getElementById("priceGrid");
 
-function showOrderSuccess(order, secret) {
+  const category = currentProduct.categories[currentCategory];
 
-  const message = [
-    "Halo ALICE GAMES, saya ingin konfirmasi pembayaran.",
-    "Kode transaksi: " + order.order_code,
-    "Produk: " + order.product_name,
-    "Total: " + rupiah(order.total),
-    "Status: Menunggu Konfirmasi"
-  ].join("\n");
+  grid.innerHTML = "";
 
-  const whatsapp =
-    "https://wa.me/" +
-    config.WHATSAPP.PAYMENT_CONFIRMATION +
-    "?text=" + encodeURIComponent(message);
+  category.products.forEach((item, index) => {
+    const button = document.createElement("button");
 
-  app.innerHTML = `
-    ${pageTitle("Pesanan Berhasil Dibuat")}
+    button.className = "price-item";
 
-    <div class="panel">
-
-      <div class="empty">
-        <h2>Pesanan Berhasil Dibuat!</h2>
-        <p>Simpan kode transaksi berikut.</p>
-      </div>
-
-      <div class="history-item">
-        Kode Transaksi
-        <b>${escapeHTML(order.order_code)}</b>
-      </div>
-
-      <div class="history-item">
-        Total
-        <b>${rupiah(order.total)}</b>
-      </div>
-
-      <div class="history-item">
-        Status
-        <span class="status">
-          Menunggu Konfirmasi
-        </span>
-      </div>
-
-      <button class="secondary-button"
-        id="copyOrderCode">
-        SALIN KODE
-      </button>
-
-    </div>
-
-    <a class="primary-button"
-      href="${whatsapp}"
-      target="_blank"
-      rel="noopener">
-      KONFIRMASI PEMBAYARAN VIA WHATSAPP
-    </a>
-
-    <div class="panel">
-      <p class="muted">
-        Pesanan tidak akan otomatis menjadi berhasil.
-        Admin harus melakukan pemeriksaan dan menyetujui transaksi.
-      </p>
-
-      <button class="secondary-button"
-        data-route="history">
-        LIHAT RIWAYAT
-      </button>
-    </div>
-  `;
-
-  $("#copyOrderCode").onclick = async () => {
-
-    try {
-      await navigator.clipboard.writeText(order.order_code);
-      toast("Kode transaksi disalin.");
-    } catch {
-      toast("Salin kode transaksi secara manual.");
+    if (selectedItem === item) {
+      button.classList.add("active");
     }
 
-  };
-
-}
-
-
-/* =========================================
-   HISTORY
-========================================= */
-
-async function historyPage() {
-
-  let orders = [];
-
-  try {
-
-    const user = await AliceDB.getUser();
-
-    if (user) {
-      orders = await AliceDB.getMyOrders();
-    }
-
-  } catch (error) {
-    console.error(error);
-  }
-
-  const local = JSON.parse(
-    localStorage.getItem("alice_recent_orders") || "[]"
-  );
-
-  const seen = new Set(orders.map(o => o.order_code));
-
-  orders = [
-    ...orders,
-    ...local.filter(o => !seen.has(o.order_code))
-  ];
-
-  return `
-    ${pageTitle("Riwayat Transaksi")}
-
-    <div class="panel">
-
-      <b>Cek Pesanan Tamu</b>
-
-      <p class="muted">
-        Masukkan kode transaksi untuk memeriksa status.
-      </p>
-
-      <div style="display:flex;gap:8px;margin-top:10px">
-
-        <input
-          id="guestOrderCode"
-          placeholder="Kode transaksi"
-          style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px"
-        >
-
-        <button class="secondary-button"
-          id="checkGuestOrder">
-          CEK
-        </button>
-
-      </div>
-
-      <div id="guestOrderResult"></div>
-
-    </div>
-
-    <div class="panel">
-
-      <h3>Transaksi Saya</h3>
-
-      ${orders.length ? orders.map(order => `
-
-        <div class="history-item">
-
-          <b>${escapeHTML(order.product_name)}</b>
-
-          <p class="muted">
-            ${escapeHTML(order.order_code)}
-          </p>
-
-          <p>${rupiah(order.total)}</p>
-
-          <span class="status">
-            ${escapeHTML(order.status)}
-          </span>
-
-        </div>
-
-      `).join("") : `
-        <div class="empty">
-          Belum ada transaksi.
-        </div>
-      `}
-
-    </div>
-  `;
-}
-
-
-/* =========================================
-   GUEST ORDER CHECK
-========================================= */
-
-async function checkGuestOrder() {
-
-  const code = $("#guestOrderCode").value.trim();
-
-  if (!code) return toast("Masukkan kode transaksi.");
-
-  const secret = localStorage.getItem(
-    "alice_guest_" + code
-  );
-
-  if (!secret) {
-    return toast(
-      "Kode rahasia transaksi tidak ditemukan di perangkat ini."
-    );
-  }
-
-  try {
-
-    const result = await AliceDB.getGuestOrder(
-      code,
-      secret
-    );
-
-    const order = Array.isArray(result)
-      ? result[0]
-      : result;
-
-    if (!order) throw new Error("Pesanan tidak ditemukan.");
-
-    $("#guestOrderResult").innerHTML = `
-      <div class="history-item">
-        <b>${escapeHTML(order.product_name)}</b>
-        <p>Status:
-          <span class="status">
-            ${escapeHTML(order.status)}
-          </span>
-        </p>
-      </div>
+    button.innerHTML = `
+      <strong>${escapeHTML(item[0])}</strong>
+      <span>${formatRupiah(item[1])}</span>
     `;
 
-  } catch (error) {
+    button.addEventListener("click", () => {
+      selectedItem = item;
+      renderPrices();
+    });
 
-    toast(error.message || "Gagal memeriksa pesanan.");
+    grid.appendChild(button);
+  });
+}
 
+// ==========================================
+// KODE DISKON
+// ==========================================
+
+function applyDiscount() {
+  const input = document.getElementById("discountInput");
+
+  const message = document.getElementById("discountMessage");
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    showToast("Masukkan kode diskon terlebih dahulu");
+    return;
   }
 
+  if (!Object.prototype.hasOwnProperty.call(DISCOUNT_CODES, code)) {
+    currentDiscount = 0;
+    message.textContent = "Kode diskon tidak ditemukan";
+    message.style.color = "#ff7384";
+    return;
+  }
+
+  const percentage = Number(DISCOUNT_CODES[code]);
+
+  if (!Number.isFinite(percentage) || percentage <= 0 || percentage > 100) {
+    currentDiscount = 0;
+    message.textContent = "Kode diskon tidak valid";
+    return;
+  }
+
+  currentDiscount = percentage;
+
+  message.textContent = `Diskon ${percentage}% berhasil digunakan!`;
+  message.style.color = "#29cf91";
+
+  showToast("Kode diskon berhasil digunakan");
 }
 
+// ==========================================
+// AMBIL DATA FORMULIR
+// ==========================================
 
-/* =========================================
-   ACCOUNT
-========================================= */
+function getFormData() {
+  const data = {};
 
-async function accountPage() {
+  for (const field of currentProduct.inputFields) {
+    const input = document.getElementById("input_" + field.id);
 
-  let user = null;
+    if (!input || (field.required && !input.value.trim())) {
+      showToast("Lengkapi " + field.label);
+      input?.focus();
+      return null;
+    }
 
-  try {
-    user = await AliceDB.getUser();
-  } catch {}
+    data[field.label] = input.value.trim();
+  }
 
-  return `
-    ${pageTitle("Akun")}
+  const phone = document.getElementById("customerPhone").value.trim();
 
-    <div class="account-hero">
+  const email = document.getElementById("customerEmail").value.trim();
 
-      <h2>${user ? escapeHTML(user.email) : "Selamat Datang!"}</h2>
+  if (!phone) {
+    showToast("Masukkan nomor WhatsApp");
+    return null;
+  }
 
-      <p>
-        ${user
-          ? "Akun ALICE GAMES"
-          : "Login atau register untuk menyimpan transaksi."}
-      </p>
+  if (!/^[0-9+]{9,16}$/.test(phone.replace(/[\s-]/g, ""))) {
+    showToast("Nomor WhatsApp tidak valid");
+    return null;
+  }
 
-      ${user ? "" : `
-        <button class="secondary-button"
-          data-route="auth">
-          LOGIN / REGISTER
-        </button>
-      `}
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast("Email tidak valid");
+    return null;
+  }
 
-    </div>
+  data["Nomor WhatsApp"] = phone;
+  data["Email"] = email || "-";
 
-    <div class="account-menu">
-
-      ${[
-        ["⚙️", "Pengaturan", "settings"],
-        ["ⓘ", "Informasi Akun", "account-info"],
-        ["％", "Info Kode Diskon", "discount-info"],
-        ["▤", "Kebijakan & Privasi", "privacy"],
-        ["☎", "Pusat Bantuan", "help"],
-        ["AG", "Tentang Alice Games", "about"]
-      ].map(item => `
-        <button class="account-item"
-          data-route="${item[2]}">
-
-          <span>${item[0]} &nbsp; ${item[1]}</span>
-          <span>›</span>
-
-        </button>
-      `).join("")}
-
-      ${user ? `
-        <button class="account-item"
-          id="logoutButton">
-          <span>⇥ Logout</span>
-          <span>›</span>
-        </button>
-      ` : ""}
-
-    </div>
-  `;
+  return data;
 }
 
+// ==========================================
+// LANJUT CHECKOUT
+// ==========================================
 
-/* =========================================
-   AUTHENTICATION
-========================================= */
+function goCheckout() {
+  if (!currentProduct || !selectedItem) {
+    showToast("Pilih nominal produk terlebih dahulu");
+    return;
+  }
 
-function authPage() {
+  const customerData = getFormData();
 
-  return `
-    ${pageTitle("Login / Register")}
+  if (!customerData) return;
 
-    <div class="panel">
+  const price = Number(selectedItem[1]);
 
-      <div class="pill-row">
-        <button class="pill active" id="loginTab">
-          LOGIN
-        </button>
+  const discountAmount = Math.floor(
+    price * currentDiscount / 100
+  );
 
-        <button class="pill" id="registerTab">
-          REGISTER
-        </button>
+  const total = price - discountAmount;
+
+  const transactionId = "AG" +
+    Date.now().toString().slice(-10);
+
+  currentOrder = {
+    transactionId,
+    productId: currentProduct.id,
+    game: currentProduct.name,
+    image: currentProduct.image,
+    category: currentProduct.categories[currentCategory].name,
+    item: selectedItem[0],
+    originalPrice: price,
+    discountCode: document.getElementById("discountInput").value.trim(),
+    discountPercentage: currentDiscount,
+    discountAmount,
+    total,
+    customerData,
+    createdAt: new Date().toISOString()
+  };
+
+  renderCheckout();
+  navigate("checkout");
+     }
+
+// ==========================================
+// DETAIL PEMBAYARAN
+// ==========================================
+
+function renderCheckout() {
+  const order = currentOrder;
+
+  if (!order) return;
+
+  const container = document.getElementById("checkoutContent");
+
+  const dataRows = Object.entries(order.customerData)
+    .map(([key, value]) => `
+      <div class="summary-line">
+        <span>${escapeHTML(key)}</span>
+        <b>${escapeHTML(value)}</b>
+      </div>
+    `).join("");
+
+  container.innerHTML = `
+    <div class="order-summary">
+
+      <div class="order-game">
+        <img src="${escapeHTML(order.image)}"
+          onerror="this.src='assets/logo/logo.png'">
+
+        <div>
+          <h3>${escapeHTML(order.game)}</h3>
+          <p>${escapeHTML(order.category)}</p>
+          <p>${escapeHTML(order.item)}</p>
+        </div>
       </div>
 
-      <form id="authForm">
+      <div class="summary-line">
+        <span>ID Transaksi</span>
+        <b>${escapeHTML(order.transactionId)}</b>
+      </div>
 
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="authEmail" required>
-        </div>
+      ${dataRows}
 
-        <div class="field">
-          <label>Password</label>
-          <input type="password"
-            id="authPassword"
-            minlength="6"
-            required>
-        </div>
+      <div class="summary-line">
+        <span>Harga</span>
+        <b>${formatRupiah(order.originalPrice)}</b>
+      </div>
 
-        <button class="primary-button" type="submit">
-          LOGIN
-        </button>
+      <div class="summary-line">
+        <span>Diskon</span>
+        <b>-${formatRupiah(order.discountAmount)}</b>
+      </div>
 
-      </form>
+      <div class="summary-line total">
+        <span>Total Pembayaran</span>
+        <b>${formatRupiah(order.total)}</b>
+      </div>
 
-      <p id="authMessage" class="muted"></p>
+    </div>
 
-      <button class="secondary-button"
-        data-route="home">
-        LANJUT SEBAGAI TAMU
+    <div class="payment-card">
+      <h3>Pembayaran QRIS</h3>
+
+      <p>Silakan scan QRIS berikut untuk melakukan pembayaran.</p>
+
+      <img src="assets/payment/qris.jpg"
+        alt="QRIS Alice Games"
+        onerror="this.style.display='none'">
+
+      <p>Pastikan nominal pembayaran sesuai dengan total pesanan.</p>
+
+      <button class="primary-btn"
+        onclick="copyTransaction()">
+        Salin ID Transaksi
       </button>
 
+      <button class="primary-btn"
+        onclick="confirmPayment()">
+        Konfirmasi Pembayaran
+      </button>
     </div>
   `;
 }
 
+// ==========================================
+// SALIN ID TRANSAKSI
+// ==========================================
 
-/* =====================
-     AUTHENTICATION
-========================================= */
+function copyTransaction() {
+  if (!currentOrder) return;
 
-function authPage() {
-
-  return `
-    ${pageTitle("Login / Register")}
-
-    <div class="panel">
-
-      <div class="pill-row">
-        <button class="pill active" id="loginTab">
-          LOGIN
-        </button>
-
-        <button class="pill" id="registerTab">
-          REGISTER
-        </button>
-      </div>
-
-      <form id="authForm">
-
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="authEmail" required>
-        </div>
-
-        <div class="field">
-          <label>Password</label>
-          <input type="password"
-            id="authPassword"
-            minlength="6"
-            required>
-        </div>
-
-        ACCOUNT SUBPAGES
-========================================= */
-
-function accountSubpage(route) {
-
-  const pages = {
-
-    "settings": [
-      "Pengaturan",
-      "Pengaturan akun dan preferensi ALICE GAMES."
-    ],
-
-    "account-info": [
-      "Informasi Akun",
-      "Informasi akun akan ditampilkan setelah login."
-    ],
-
-    "discount-info": [
-      "Info Kode Diskon",
-      "Kode diskon yang tersedia dapat digunakan pada halaman checkout. Ketentuan mengikuti konfigurasi promo."
-    ],
-
-    "privacy": [
-      "Kebijakan & Privasi",
-      "Data akun dan transaksi digunakan untuk menjalankan layanan, menyimpan riwayat pesanan, serta membantu proses pembayaran. Data hanya digunakan sesuai kebutuhan layanan."
-    ],
-
-    "about": [
-      "Tentang Alice Games",
-      "ALICE GAMES merupakan layanan top up game dan entertainment."
-    ],
-
-    "help": [
-      "Pusat Bantuan",
-      "Hubungi customer service ALICE GAMES jika membutuhkan bantuan."
-    ]
-
-  };
-
-  const data = pages[route] || ["Informasi", ""];
-
-  return `
-    ${pageTitle(data[0])}
-
-    <div class="panel">
-
-      <p class="muted">${data[1]}</p>
-
-      ${route === "help" ? `
-        <a class="primary-button"
-          href="https://wa.me/${config.WHATSAPP.CUSTOMER_SERVICE}"
-          target="_blank">
-          HUBUNGI CUSTOMER SERVICE
-        </a>
-      ` : ""}
-
-    </div>
-  `;
+  navigator.clipboard.writeText(currentOrder.transactionId)
+    .then(() => showToast("ID transaksi berhasil disalin"))
+    .catch(() => showToast("Tidak dapat menyalin ID transaksi"));
 }
 
-AUTH EVENT
-========================================= */
+// ==========================================
+// PESAN WHATSAPP
+// ==========================================
 
-function bindAuth() {
+function buildWhatsAppMessage() {
+  const order = currentOrder;
 
-  let mode = "login";
+  const customerInfo = Object.entries(order.customerData)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join("\n");
 
-  const loginTab = $("#loginTab");
-  const registerTab = $("#registerTab");
-  const form = $("#authForm");
+  return `
+HALO MIN ALICE GAMES 👋
 
-  function setMode(value) {
+Saya ingin mengonfirmasi pembayaran pesanan saya.
 
-    mode = value;
+DETAIL TRANSAKSI
+━━━━━━━━━━━━━━━━━━
 
-    loginTab.classList.toggle("active", value === "login");
-    registerTab.classList.toggle("active", value === "register");
+ID Transaksi: ${order.transactionId}
 
-    form.querySelector("button[type=submit]").textContent =
-      value === "login" ? "LOGIN" : "BUAT AKUN";
+Game / Produk: ${order.game}
+Kategori: ${order.category}
+Pilihan: ${order.item}
 
+${customerInfo}
+
+Harga: ${formatRupiah(order.originalPrice)}
+Diskon: ${formatRupiah(order.discountAmount)}
+TOTAL: ${formatRupiah(order.total)}
+
+━━━━━━━━━━━━━━━━━━
+
+Saya sudah melakukan pembayaran.
+Mohon bantu periksa dan konfirmasi pesanan saya.
+
+Terima kasih min 🙏
+ALICE GAMES
+  `.trim();
+}
+
+// ==========================================
+// KONFIRMASI WHATSAPP
+// ==========================================
+
+async function confirmPayment() {
+  if (!currentOrder) return;
+
+  try {
+    await saveOrder(currentOrder);
+  } catch (error) {
+    console.error("Penyimpanan transaksi:", error);
+    showToast("Transaksi belum tersimpan. Coba lagi.");
+    return;
   }
 
-  loginTab.onclick = () => setMode("login");
-  registerTab.onclick = () => setMode("register");
+  const message = encodeURIComponent(buildWhatsAppMessage());
 
-  form.onsubmit = async event => {
+  const url = `https://wa.me/${WHATSAPP_ALICE}?text=${message}`;
 
-    event.preventDefault();
+  window.open(url, "_blank");
 
-    const email = $("#authEmail").value.trim();
-    const password = $("#authPassword").value;
-    const message = $("#authMessage");
-
-    message.textContent = "Memproses...";
-
-    try {
-
-      const result = mode === "login"
-        ? await AliceDB.login(email, password)
-        : await AliceDB.register(email, password);
-
-      if (result.error) throw result.error;
-
-      if (mode === "register" && !result.data.session) {
-
-        message.textContent =
-          "Akun dibuat. Periksa email untuk verifikasi sebelum login.";
-
-        return;
-      }
-
-      toast("Login berhasil.");
-      navigate("account", true);
-
-    } catch (error) {
-
-      message.textContent = error.message;
-
-    }
-
-  };
-
-}
-NOTIFICATION
-========================================= */
-
-function showNotice(notice) {
-
-  const container = $("#notifications");
-
-  const element = document.createElement("div");
-
-  element.className = "notice";
-
-  const icon = document.createElement("span");
-  icon.textContent = "🔔";
-
-  const content = document.createElement("div");
-
-  const title = document.createElement("b");
-  title.textContent = notice.title;
-
-  const message = document.createElement("p");
-  message.textContent = notice.message;
-
-  const close = document.createElement("button");
-  close.textContent = "✕";
-  close.onclick = () => element.remove();
-
-  content.append(title, message);
-  element.append(icon, content, close);
-  container.append(element);
-
-  setTimeout(() => element.remove(), 10000);
+  showToast("Silakan kirim pesan konfirmasi ke Alice");
 }
 
-function checkAnnouncements() {
+// ==========================================
+// RIWAYAT TRANSAKSI
+// ==========================================
 
-  if (!config.NOTIFICATIONS.enabled) return;
+async function loadHistory() {
+  const container = document.getElementById("historyList");
 
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: config.TIMEZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23"
-  }).format(new Date());
+  container.innerHTML = `
+    <div class="history-empty">Memuat riwayat transaksi...</div>
+  `;
 
-  config.NOTIFICATIONS.announcements.forEach(item => {
+  try {
+    const orders = await getOrders();
 
-    if (!item.enabled || item.time !== time) return;
-
-    const today = new Intl.DateTimeFormat("en-CA", {
-      timeZone: config.TIMEZONE
-    }).format(new Date());
-
-    const key = "alice_notice_" + item.id + "_" + today;
-
-    if (localStorage.getItem(key)) return;
-
-    showNotice(item);
-    localStorage.setItem(key, "1");
-
-  });
-
-}
-EVENT BINDING
-========================================= */
-
-function bindPage(route) {
-
-  $$("[data-route]").forEach(button => {
-
-    button.onclick = () => {
-      navigate(button.dataset.route);
-    };
-
-  });
-
-  $$("[data-back]").forEach(button => {
-    button.onclick = back;
-  });
-
-  $$("[data-product]").forEach(button => {
-
-    button.onclick = () => {
-      navigate("product:" + button.dataset.product);
-    };
-
-  });
-
-  $$("[data-group]").forEach(button => {
-
-    button.onclick = () => {
-
-      selectedGroup = selectedProduct.groups.find(
-        group => group.id === button.dataset.group
-      );
-
-      selectedItem = null;
-
-      render("product:" + selectedProduct.id);
-
-    };
-
-  });
-
-  $$("[data-item]").forEach(button => {
-
-    button.onclick = () => {
-
-      selectedItem = selectedGroup.products.find(
-        item => item.id === button.dataset.item
-      );
-
-      $$("[data-item]").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
-
-    };
-
-  });
-
-  $$("[data-field]").forEach(input => {
-
-    input.oninput = () => {
-      customerData[input.dataset.field] = input.value.trim();
-    };
-
-  });
-  $("#continueCheckout")?.addEventListener("click", () => {
-
-    if (!selectedItem) {
-      return toast("Pilih nominal terlebih dahulu.");
-    }
-
-    for (const field of selectedProduct.inputFields || []) {
-
-      const input = $(`[data-field="${field.key}"]`);
-      const value = input?.value.trim() || "";
-
-      customerData[field.key] = value;
-
-      if (field.required && !value) {
-        return toast("Isi " + field.label + ".");
-      }
-
-    }
-
-    currentDiscount = null;
-    navigate("checkout");
-
-  }); 
-
-  $
-      ("#applyDiscount")?.addEventListener("click", () => {
-
-    const code = $("#discountInput").value.trim();
-
-    const result = validateDiscount(code);
-
-    if (result.error) {
-      currentDiscount = null;
-      $("#discountMessage").textContent = result.error;
-      $("#discountAmount").textContent = "-" + rupiah(0);
-      $("#totalAmount").textContent = rupiah(selectedItem.price);
+    if (!orders.length) {
+      container.innerHTML = `
+        <div class="history-empty">
+          <div style="font-size:40px">📦</div>
+          <h3>Belum Ada Transaksi</h3>
+          <p>Pesanan kamu akan muncul di sini.</p>
+        </div>
+      `;
       return;
     }
 
-    currentDiscount = result.discount;
+    container.innerHTML = orders.map(order => `
+      <div class="history-card">
+        <h3>${escapeHTML(order.game)}</h3>
 
-    const amount = Number(selectedItem.price);
-    const cut = calculateDiscount(currentDiscount, amount);
+        <p>ID: ${escapeHTML(order.transactionId)}</p>
+        <p>Produk: ${escapeHTML(order.item)}</p>
+        <p>Harga: ${formatRupiah(order.total)}</p>
+        <p>Tanggal: ${new Date(order.createdAt).toLocaleString("id-ID")}</p>
 
-    $("#discountAmount").textContent = "-" + rupiah(cut);
-    $("#totalAmount").textContent = rupiah(amount - cut);
+        <span class="status-success">
+          ${escapeHTML(order.status || "Menunggu Konfirmasi")}
+        </span>
+      </div>
+    `).join("");
 
-    $("#discountMessage").textContent = "Kode diskon berhasil diterapkan.";
+  } catch (error) {
+    console.error(error);
 
-  });
-  $("#createOrder")?.addEventListener("click", createOrder);
-
-  $("#checkGuestOrder")?.addEventListener("click", checkGuestOrder);
-
-  $("#logoutButton")?.addEventListener("click", async () => {
-
-    try {
-
-      await AliceDB.logout();
-      toast("Berhasil logout.");
-      navigate("account", true);
-
-    } catch (error) {
-      toast(error.message);
-    }
-
-  });
-
-  if (route === "auth") bindAuth();
-
-}
-RENDER ROUTER
-========================================= */
-
-async function render(route) {
-
-  $("#drawer").classList.add("hidden");
-
-  let html = "";
-
-  if (route === "home") {
-    html = homePage();
-  }
-
-  else if (route.startsWith("category:")) {
-    html = categoryPage(route.split(":")[1]);
-  }
-
-  else if (route.startsWith("product:")) {
-    html = detailPage(route.slice(8));
-  }
-
-  else if (route === "checkout") {
-    html = checkoutPage();
-  }
-
-  else if (route === "history") {
-    html = await historyPage();
-  }
-
-  else if (route === "account") {
-    html = await accountPage();
-  }
-
-  else if (route === "auth") {
-    html = authPage();
-  }
-  else {
-    html = accountSubpage(route);
-  }
-
-  app.innerHTML = html;
-
-  $$(".bottom-nav button").forEach(button => {
-
-    const active =
-      button.dataset.route === route ||
-      (route.startsWith("category:") &&
-        button.dataset.route === "category:mobile");
-
-    button.classList.toggle("active", active);
-
-  });
-
-  bindPage(route);
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-}
-
-SEARCH
-========================================= */
-
-function initSearch() {
-
-  $("#searchButton").onclick = () => {
-    $("#searchPanel").classList.toggle("hidden");
-  };
-
-  $("#closeSearch").onclick = () => {
-    $("#searchPanel").classList.add("hidden");
-    $("#searchInput").value = "";
-    navigate("home");
-  };
-
-  $("#searchInput").oninput = event => {
-
-    const query = event.target.value.toLowerCase().trim();
-
-    if (!query) return navigate("home", true);
-
-    const results = products.filter(product =>
-      product.name.toLowerCase().includes(query)
-    );
-    app.innerHTML = `
-      ${pageTitle("Hasil Pencarian")}
-
-      ${results.length ? `
-        <div class="product-grid">
-          ${results.map(productCard).join("")}
-        </div>
-      ` : `
-        <div class="panel empty">
-          Produk tidak ditemukan.
-        </div>
-      `}
+    container.innerHTML = `
+      <div class="history-empty">
+        Gagal memuat riwayat transaksi.
+      </div>
     `;
-
-    bindPage("search");
-
-  };
-
+  }
 }
 
-INITIALIZATION
-========================================= */
+// ==========================================
+// AKUN
+// ==========================================
 
-function init() {
+async function loadAccount() {
+  const profile = await getCurrentUser();
 
-  $("#menuButton").onclick = () => {
-    $("#drawer").classList.toggle("hidden");
-  };
-
-  $("#closeDrawer").onclick = () => {
-    $("#drawer").classList.add("hidden");
-  };
-
-  initSearch();
-
-  window.addEventListener("popstate", () => {
-    render(location.hash.slice(1) || "home");
-  });
-
-  const initialRoute = location.hash.slice(1) || "home";
-
-  if (!location.hash) {
-    history.replaceState(
-      { route: "home" },
-      "",
-      "#home"
-    );
+  if (!profile) {
+    document.getElementById("accountName").textContent = "Pengguna Alice";
+    document.getElementById("accountEmail").textContent = "Belum login";
+    return;
   }
-render(initialRoute);
 
-  setInterval(() => {
+  document.getElementById("accountName").textContent =
+    profile.user_metadata?.full_name || "Pengguna Alice";
 
-    bannerIndex = (bannerIndex + 1) % 5;
+  document.getElementById("accountEmail").textContent =
+    profile.email || "";
 
-    if ((location.hash || "#home") === "#home") {
-      render("home");
+  const avatar = profile.user_metadata?.avatar_url;
+
+  if (avatar) {
+    document.getElementById("profileImage").src = avatar;
+  }
+}
+
+// ==========================================
+// FOTO PROFIL
+// ==========================================
+
+async function uploadProfile(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    showToast("File harus berupa gambar");
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    showToast("Ukuran foto maksimal 2 MB");
+    return;
+  }
+
+  try {
+    const url = await uploadAvatar(file);
+
+    if (!url) throw new Error("Upload gagal");
+
+    document.getElementById("profileImage").src = url;
+
+    showToast("Foto profil berhasil diperbarui");
+
+  } catch (error) {
+    console.error(error);
+    showToast("Gagal mengunggah foto profil");
+  }
+}
+
+// ==========================================
+// SIMPAN PENGATURAN
+// ==========================================
+
+async function saveSettings() {
+  const name = document.getElementById("editName").value.trim();
+  const email = document.getElementById("editEmail").value.trim();
+
+  if (!name) {
+    showToast("Nama tidak boleh kosong");
+    return;
+  }
+
+  try {
+    await updateProfile(name);
+
+    document.getElementById("accountName").textContent = name;
+
+    showToast("Pengaturan berhasil disimpan");
+
+  } catch (error) {
+    console.error(error);
+    showToast("Gagal menyimpan pengaturan");
+  }
+}
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    showToast("Isi email dan password");
+    return;
+  }
+
+  try {
+    await signIn(email, password);
+
+    showToast("Login berhasil");
+
+    navigate("home");
+
+    loadAccount();
+
+  } catch (error) {
+    console.error(error);
+    showToast(error.message || "Login gagal");
+  }
+}
+
+// ==========================================
+// REGISTER
+// ==========================================
+
+async function register() {
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  if (!name || !email || !password) {
+    showToast("Lengkapi semua data");
+    return;
+  }
+
+  if (password.length < 6) {
+    showToast("Password minimal 6 karakter");
+    return;
+  }
+
+  try {
+    await signUp(name, email, password);
+
+    showToast("Pendaftaran berhasil. Periksa email jika diminta verifikasi.");
+
+    navigate("login");
+
+  } catch (error) {
+    console.error(error);
+    showToast(error.message || "Pendaftaran gagal");
+  }
+}
+
+// ==========================================
+// TAMPILKAN REGISTER
+// ==========================================
+
+function showRegister() {
+  navigate("register");
+}
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logout() {
+  const confirmed = confirm("Yakin ingin keluar dari akun?");
+
+  if (!confirmed) return;
+
+  try {
+    await signOut();
+
+    showToast("Berhasil keluar");
+
+    navigate("login");
+
+  } catch (error) {
+    console.error(error);
+    showToast("Gagal keluar dari akun");
+  }
+}
+
+// ==========================================
+// CEK LOGIN
+// ==========================================
+
+async function checkLogin() {
+  try {
+    const user = await getCurrentUser();
+
+    if (user) {
+      loadAccount();
+      return true;
     }
 
-  }, config.BANNER_INTERVAL);
+    return false;
 
-  setInterval(checkAnnouncements, 15000);
-
-  setTimeout(() => {
-
-    showNotice({
-      title: "ADMIN ALICE GAMES",
-      message: "Selamat datang di ALICE GAMES!"
-    });
-
-  }, 2000);
-
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
 }
 
-document.addEventListener("DOMContentLoaded", init);
+// ==========================================
+// DRAG CUSTOMER SERVICE
+// ==========================================
 
-})();
+function initFloatingButton() {
+  const button = document.querySelector(".floating-cs");
+
+  if (!button) return;
+
+  let startY = 0;
+  let startX = 0;
+  let moved = false;
+
+  button.addEventListener("touchstart", event => {
+    const touch = event.touches[0];
+
+    startY = touch.clientY;
+    startX = touch.clientX;
+    moved = false;
+  });
+
+  button.addEventListener("touchmove", event => {
+    const touch = event.touches[0];
+
+    const deltaY = touch.clientY - startY;
+    const deltaX = touch.clientX - startX;
+
+    if (Math.abs(deltaY) > 5 || Math.abs(deltaX) > 5) {
+      moved = true;
+    }
+
+    if (moved) {
+      event.preventDefault();
+
+      const top = Math.min(
+        window.innerHeight - 65,
+        Math.max(10, touch.clientY - 25)
+      );
+
+      button.style.top = top + "px";
+      button.style.bottom = "auto";
+    }
+  }, { passive: false });
+
+  button.addEventListener("touchend", event => {
+    if (moved) {
+      event.preventDefault();
+    }
+  });
+}
+
+// ==========================================
+// INISIALISASI
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+  renderCatalog();
+
+  initBanner();
+
+  initFloatingButton();
+
+  await checkLogin();
+
+  console.log("ALICE GAMES berhasil dijalankan.");
+
+});
