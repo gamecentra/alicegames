@@ -18,7 +18,7 @@ const PRODUCTS = [
     id: "mobile-legends",
     name: "Mobile Legends",
     category: "game",
-    image: "assets/game/mobile%20legends.jpg",
+    image: "assets/game/mobilelegends.jpg",
     fields: ["User ID", "Zone ID"],
     groups: [
       {
@@ -152,7 +152,7 @@ const PRODUCTS = [
     id: "valorant",
     name: "Valorant",
     category: "pc",
-    image: "assets/game-pc/valorant.jpg",
+    image: "assets/gamepc/valorant.jpg",
     fields: ["Riot ID", "Tagline"],
     groups: [
       {
@@ -268,7 +268,7 @@ function toggleMenu() {
 ================================== */
 
 const banners = [
-  "assets/banner/banner1.jpg",
+  "assets/banner/banner1.png",
   "assets/banner/banner2.jpg",
   "assets/banner/banner3.jpg"
 ];
