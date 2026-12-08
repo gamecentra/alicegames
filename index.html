@@ -1,312 +1,147 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071a3d">
+  <meta name="theme-color" content="#38A9F9">
   <title>ALICE GAMES - Top Up Game</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div id="app">
-
-  <!-- HEADER -->
   <header class="header">
     <div class="brand">
-      <img src="assets/logo/logo.png" alt="Alice Games">
+      <img src="assets/logo/logo.png" alt="Alice Games"
+           onerror="this.style.display='none'">
       <div>
-        <h2>ALICE GAMES</h2>
-        <small>Game Top Up Store</small>
+        <strong>ALICE GAMES</strong>
+        <small>Top Up & Entertainment</small>
       </div>
     </div>
 
     <div class="header-actions">
       <span class="flag">🇮🇩</span>
-      <button class="icon-btn" onclick="toggleMenu()">☰</button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
     </div>
   </header>
 
-  <!-- MENU -->
-  <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
-  <aside class="side-menu" id="sideMenu">
-    <div class="menu-heading">
-      <h3>ALICE GAMES</h3>
-      <button onclick="toggleMenu()">✕</button>
-    </div>
-    <button onclick="navigate('home')">Halaman Utama</button>
-    <button onclick="navigate('history')">Riwayat Transaksi</button>
-    <button onclick="navigate('account')">Akun Saya</button>
-    <button onclick="navigate('settings')">Pengaturan</button>
-    <button onclick="navigate('privacy')">Kebijakan & Privasi</button>
-    <button onclick="openTikTok()">Info Kode Diskon</button>
-  </aside>
+  <nav id="sideMenu" class="side-menu">
+    <button onclick="showPage('home')">Halaman</button>
+    <button onclick="showPage('history')">Riwayat Transaksi</button>
+    <button onclick="showPage('account')">Akun</button>
+    <button onclick="openHelp()">Customer Service</button>
+  </nav>
 
-  <!-- HALAMAN UTAMA -->
-  <main id="homePage" class="page active">
+  <main>
+    <section id="homePage" class="page active">
 
-    <section class="search-section">
-      <div class="search-box">
-        <span>⌕</span>
-        <input type="search" id="searchInput"
+      <div class="promo-bar">
+        <span>📢</span>
+        <div class="promo-text" id="promoText">
+          Selamat datang di ALICE GAMES!
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search"
           placeholder="Cari game atau produk..."
           oninput="searchProducts()">
       </div>
-    </section>
 
-    <!-- BANNER -->
-    <section class="banner-section">
-      <div class="banner-slider" id="bannerSlider">
-        <img src="assets/banner/banner1.jpg" class="banner active">
-        <img src="assets/banner/banner2.jpg" class="banner">
-        <img src="assets/banner/banner3.jpg" class="banner">
+      <div class="banner-slider">
+        <img id="bannerImage" src="assets/banner/banner1.jpg"
+          alt="Promo Alice Games"
+          onerror="this.style.display='none'">
+        <div class="banner-dots" id="bannerDots"></div>
       </div>
-      <div class="banner-dots" id="bannerDots"></div>
-    </section>
 
-    <!-- NOTIFIKASI -->
-    <div class="announcement">
-      <span>●</span>
-      <div class="announcement-text">
-        <div>SELAMAT DATANG DI ALICE GAMES</div>
-        <div>Top Up Game Cepat, Aman dan Terpercaya</div>
-      </div>
-    </div>
-
-    <!-- GAME -->
-    <section class="catalog-section">
-      <div class="section-heading">
-        <div>
-          <h2>Game</h2>
-          <p>Pilih game favoritmu</p>
+      <section class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2>Game</h2>
+            <p>Pilih game favoritmu</p>
+          </div>
+          <span>🎮</span>
         </div>
-        <span>🎮</span>
-      </div>
-      <div class="product-grid" id="gameGrid"></div>
-    </section>
+        <div id="gameCatalog" class="product-grid"></div>
+      </section>
 
-    <!-- GAME PC -->
-    <section class="catalog-section">
-      <div class="section-heading">
-        <div>
-          <h2>Game PC</h2>
-          <p>Top up game PC favorit</p>
+      <section class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2>Game PC</h2>
+            <p>Top up game PC</p>
+          </div>
+          <span>🖥️</span>
         </div>
-        <span>🖥️</span>
-      </div>
-      <div class="product-grid" id="pcGrid"></div>
-    </section>
+        <div id="pcCatalog" class="product-grid"></div>
+      </section>
 
-    <!-- ENTERTAINMENT -->
-    <section class="catalog-section">
-      <div class="section-heading">
-        <div>
-          <h2>Entertainment</h2>
-          <p>Layanan hiburan digital</p>
+      <section class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2>Entertainment</h2>
+            <p>Produk hiburan digital</p>
+          </div>
+          <span>🎬</span>
         </div>
-        <span>🎬</span>
-      </div>
-      <div class="product-grid" id="entertainmentGrid"></div>
+        <div id="entCatalog" class="product-grid"></div>
+      </section>
     </section>
 
-  </main>
+    <section id="detailPage" class="page">
+      <button class="back-btn" onclick="showPage('home')">← Kembali</button>
+      <div id="detailContent"></div>
+    </section>
 
-  <!-- DETAIL GAME -->
-  <main id="detailPage" class="page">
-    <div class="page-top">
-      <button class="back-btn" onclick="navigate('home')">←</button>
-      <h2>Detail Produk</h2>
-    </div>
+    <section id="checkoutPage" class="page">
+      <button class="back-btn" onclick="showPage('detail')">← Kembali</button>
+      <div id="checkoutContent"></div>
+    </section>
 
-    <div id="gameDetail"></div>
-  </main>
-
-  <!-- CHECKOUT -->
-  <main id="checkoutPage" class="page">
-    <div class="page-top">
-      <button class="back-btn" onclick="navigate('detail')">←</button>
-      <h2>Konfirmasi Pesanan</h2>
-    </div>
-
-    <div id="checkoutContent"></div>
-  </main>
-    <!-- RIWAYAT -->
-  <main id="historyPage" class="page">
-    <div class="page-top">
+    <section id="historyPage" class="page">
       <h2>Riwayat Transaksi</h2>
-    </div>
-    <div id="historyList" class="history-list"></div>
-  </main>
+      <p class="muted">Daftar transaksi akun atau perangkat ini.</p>
+      <div id="historyContent"></div>
+    </section>
 
-  <!-- AKUN -->
-  <main id="accountPage" class="page">
-    <div class="page-top">
+    <section id="accountPage" class="page">
       <h2>Akun Saya</h2>
-    </div>
+      <div class="account-card">
+        <div class="avatar">👤</div>
+        <h3 id="accountName">Pengunjung</h3>
+        <p id="accountEmail">Belum login</p>
+      </div>
 
-    <div class="account-profile">
-      <label for="profileUpload" class="profile-image">
-        <img id="profileImage" src="assets/logo/logo.png" alt="Foto profil">
-        <span>＋</span>
-      </label>
-      <input type="file" id="profileUpload" accept="image/*"
-        onchange="uploadProfile(event)">
-
-      <h3 id="accountName">Pengguna Alice</h3>
-      <p id="accountEmail">Belum login</p>
-    </div>
-
-    <div class="account-menu">
-      <button onclick="navigate('settings')">
-        <span>⚙️</span>
-        <div><b>Pengaturan</b><small>Atur akun kamu</small></div>
-        <span>›</span>
-      </button>
-
-      <button onclick="navigate('privacy')">
-        <span>🔒</span>
-        <div><b>Kebijakan & Privasi</b><small>Informasi perlindungan data</small></div>
-        <span>›</span>
-      </button>
-
-      <button onclick="openTikTok()">
-        <span>🎟️</span>
-        <div><b>Info Kode Diskon</b><small>Lihat informasi diskon</small></div>
-        <span>›</span>
-      </button>
-
-      <button onclick="openWhatsApp()">
-        <span>💬</span>
-        <div><b>Customer Service</b><small>Bantuan Alice Games</small></div>
-        <span>›</span>
-      </button>
-
-      <button onclick="logout()">
-        <span>🚪</span>
-        <div><b>Keluar</b><small>Keluar dari akun</small></div>
-        <span>›</span>
-      </button>
-    </div>
+      <div class="account-menu">
+        <button onclick="loginUser()">Masuk / Daftar</button>
+        <button onclick="showSettings()">Pengaturan</button>
+        <button onclick="showPrivacy()">Kebijakan Privasi</button>
+        <button onclick="openDiscountInfo()">Informasi Kode Diskon</button>
+        <button onclick="openHelp()">Customer Service</button>
+        <button onclick="logoutUser()">Keluar</button>
+      </div>
+      <div id="accountExtra"></div>
+    </section>
   </main>
 
-  <!-- PENGATURAN -->
-  <main id="settingsPage" class="page">
-    <div class="page-top">
-      <button class="back-btn" onclick="navigate('account')">←</button>
-      <h2>Pengaturan</h2>
-    </div>
-    <div class="settings-card">
-      <h3>Pengaturan Akun</h3>
-      <label>Nama pengguna</label>
-      <input id="editName" placeholder="Masukkan nama">
-      <label>Email</label>
-      <input id="editEmail" type="email" placeholder="Email akun">
-      <button class="primary-btn" onclick="saveSettings()">Simpan Perubahan</button>
-    </div>
-  </main>
-
-  <!-- PRIVASI -->
-  <main id="privacyPage" class="page">
-    <div class="page-top">
-      <button class="back-btn" onclick="navigate('account')">←</button>
-      <h2>Kebijakan & Privasi</h2>
-    </div>
-
-    <article class="privacy-content">
-      <h3>Kebijakan Privasi ALICE GAMES</h3>
-      <p>Terakhir diperbarui: Desember 2026</p>
-
-      <h4>1. Informasi Pengguna</h4>
-      <p>ALICE GAMES dapat mengumpulkan informasi yang diperlukan
-      untuk proses transaksi, termasuk nama, alamat email, nomor
-      WhatsApp, dan data akun game yang diberikan pengguna.</p>
-
-      <h4>2. Penggunaan Informasi</h4>
-      <p>Informasi digunakan untuk memproses pesanan, memberikan
-      layanan pelanggan, mengelola riwayat transaksi, dan membantu
-      menyelesaikan kendala pesanan.</p>
-
-      <h4>3. Keamanan Data</h4>
-      <p>Kami berupaya melindungi informasi pengguna melalui
-      pengelolaan akses dan layanan penyimpanan yang sesuai.
-      Pengguna bertanggung jawab memastikan data yang diberikan
-      benar dan tidak membagikan kata sandi akun kepada pihak lain.</p>
-
-      <h4>4. Pembayaran</h4>
-      <p>Pembayaran dilakukan melalui metode yang disediakan
-      ALICE GAMES. Pengguna wajib memastikan nominal pembayaran
-      sesuai dengan detail pesanan.</p>
-
-      <h4>5. Kesalahan Data</h4>
-      <p>Kesalahan dalam memasukkan ID, server, email, atau data
-      lainnya dapat menyebabkan keterlambatan atau kegagalan
-      pemrosesan pesanan.</p>
-
-      <h4>6. Layanan Pelanggan</h4>
-      <p>Pengguna dapat menghubungi layanan pelanggan untuk
-      mendapatkan bantuan terkait transaksi.</p>
-
-      <h4>7. Perubahan Kebijakan</h4>
-      <p>ALICE GAMES dapat memperbarui kebijakan ini apabila
-      diperlukan. Perubahan akan ditampilkan melalui website.</p>
-    </article>
-  </main>
-    <!-- LOGIN -->
-  <main id="loginPage" class="page">
-    <div class="auth-card">
-      <img src="assets/logo/logo.png" alt="Alice Games">
-      <h2>Selamat Datang</h2>
-      <p>Masuk ke akun ALICE GAMES</p>
-
-      <input type="email" id="loginEmail" placeholder="Alamat email">
-      <input type="password" id="loginPassword" placeholder="Password">
-      <button class="primary-btn" onclick="login()">Masuk</button>
-      <p>Belum punya akun? <a onclick="showRegister()">Daftar</a></p>
-    </div>
-  </main>
-
-  <!-- REGISTER -->
-  <main id="registerPage" class="page">
-    <div class="auth-card">
-      <img src="assets/logo/logo.png" alt="Alice Games">
-      <h2>Buat Akun</h2>
-      <p>Daftar akun ALICE GAMES</p>
-
-      <input id="registerName" placeholder="Nama lengkap">
-      <input type="email" id="registerEmail" placeholder="Alamat email">
-      <input type="password" id="registerPassword" placeholder="Password">
-      <button class="primary-btn" onclick="register()">Daftar Sekarang</button>
-      <p>Sudah punya akun? <a onclick="navigate('login')">Masuk</a></p>
-    </div>
-  </main>
-
-  <!-- NAVIGASI BAWAH -->
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="navigate('home')">
-      <span>⌂</span><small>Halaman</small>
+    <button onclick="showPage('home')" class="nav-item active" id="navHome">
+      <span>⌂</span>Halaman
     </button>
-    <button class="nav-item" onclick="navigate('history')">
-      <span>◷</span><small>Riwayat</small>
+    <button onclick="showPage('history')" class="nav-item" id="navHistory">
+      <span>▤</span>Riwayat
     </button>
-    <button class="nav-item" onclick="navigate('account')">
-      <span>♙</span><small>Akun</small>
+    <button onclick="showPage('account')" class="nav-item" id="navAccount">
+      <span>♙</span>Akun
     </button>
   </nav>
 
-  <!-- CUSTOMER SERVICE -->
-  <a class="floating-cs" href="https://wa.me/6283130951231"
-    target="_blank" aria-label="Customer Service">
-    <span>✆</span>
-  </a>
+  <a class="help-float" href="https://wa.me/6283130951231"
+     target="_blank" aria-label="Customer Service">✆</a>
 
-  <div id="toast" class="toast"></div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="script.js"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
