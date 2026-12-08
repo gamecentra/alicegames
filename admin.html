@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALICE GAMES - Admin</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="data.js"></script>
+  <script defer src="supabase.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+  <header class="admin-header">
+    <div>
+      <h1>ALICE GAMES</h1>
+      <p>ADMIN DASHBOARD</p>
+    </div>
+
+    <a href="index.html">KEMBALI KE WEBSITE</a>
+  </header>
+
+  <main>
+
+    <section id="adminLogin" class="admin-card">
+
+      <h2>Login Admin</h2>
+
+      <form id="adminLoginForm">
+
+        <label>Email</label>
+        <input type="email" id="adminEmail" required>
+
+        <label>Password</label>
+        <input type="password" id="adminPassword" required>
+
+        <button class="admin-button" type="submit">
+          LOGIN ADMIN
+        </button>
+
+      </form>
+
+      <p id="adminMessage"></p>
+
+    </section>
+
+    <section id="adminDashboard" class="hidden">
+
+      <div class="admin-heading">
+
+        <div>
+          <h2>Dashboard</h2>
+          <p>Kelola transaksi ALICE GAMES.</p>
+        </div>
+
+        <button id="adminLogout">
+          LOGOUT
+        </button>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <small>Total Pesanan</small>
+          <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <small>Menunggu Konfirmasi</small>
+          <h2 id="pendingOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <small>Berhasil</small>
+          <h2 id="successOrders">0</h2>
+        </div>
+
+      </div>
+
+      <div class="admin-card">
+
+        <div class="admin-heading">
+          <h2>Daftar Transaksi</h2>
+          <button id="refreshOrders">REFRESH</button>
+        </div>
+
+        <div class="filter-area">
+
+          <input
+            type="search"
+            id="orderSearch"
+            placeholder="Cari kode transaksi...">
+
+          <select id="statusFilter">
+            <option value="">Semua Status</option>
+            <option>Menunggu Pembayaran</option>
+            <option>Menunggu Konfirmasi</option>
+            <option>Diproses</option>
+            <option>Berhasil</option>
+            <option>Dibatalkan</option>
+          </select>
+
+        </div>
+
+        <div id="ordersList"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
