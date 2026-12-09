@@ -148,25 +148,6 @@ const PRODUCTS = [
     ]
   },
 
-   {
-  id: "freefire",
-  name: "freefire",
-  catagory: "game",
-  image: "ff.jpg",
-  fields: ["User ID"],
-  groups: [
-    {
-      name: "diamons",
-      items: [
-        ["5 Diamonds", 984],
-        ["10 Diamonds", 1862],
-      ]
-    }
-   ]
-   }
-        
-        
-
   {
     id: "valorant",
     name: "Valorant",
