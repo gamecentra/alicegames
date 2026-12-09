@@ -280,7 +280,7 @@ const PRODUCTS = [
       },
     ]
   }
-   ],
+]
 
    {
     id: "freefire max",
