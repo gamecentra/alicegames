@@ -499,3 +499,138 @@ main {
   .product-grid { gap: 7px; }
   .product-card { padding: 6px; }
 }
+
+/* AUTH MODERN ALICE GAMES */
+
+.auth-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 35, 65, .65);
+  backdrop-filter: blur(7px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.auth-overlay.show {
+  display: flex;
+  animation: authFade .2s ease;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 390px;
+  position: relative;
+  background: white;
+  border-radius: 25px;
+  padding: 28px 23px;
+  box-shadow: 0 15px 50px #0002;
+  animation: authUp .25s ease;
+}
+
+.auth-close {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  border: 0;
+  background: #EAF6FF;
+  color: #123B63;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+}
+
+.auth-logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  border-radius: 17px;
+  background: linear-gradient(135deg,#38A9F9,#1678D0);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.auth-box h2 {
+  color: #123B63;
+  text-align: center;
+  font-size: 23px;
+}
+
+.auth-box > p {
+  text-align: center;
+  color: #8298AA;
+  font-size: 12px;
+  margin: 8px 0 22px;
+}
+
+.auth-field {
+  margin-bottom: 15px;
+}
+
+.auth-field label {
+  display: block;
+  color: #123B63;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #D8ECFA;
+  border-radius: 12px;
+  background: #F4FAFF;
+  color: #123B63;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: #38A9F9;
+  background: white;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg,#38A9F9,#1688DC);
+  color: white;
+  font-weight: bold;
+}
+
+.auth-switch {
+  margin-top: 19px !important;
+  color: #6C879F !important;
+}
+
+.auth-switch button {
+  border: 0;
+  background: none;
+  color: #1688DC;
+  font-weight: bold;
+}
+
+.auth-box .auth-footer {
+  margin: 20px 0 0;
+  font-size: 10px;
+  color: #9AAEBD;
+}
+
+@keyframes authFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes authUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
