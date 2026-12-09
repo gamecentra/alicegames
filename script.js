@@ -207,24 +207,6 @@ const PRODUCTS = [
   }
 ];
 
-{
-    id: "freefire",
-    name: "Free Fire",
-    category: "game",
-    image: "ff.jpg",
-    fields: ["User ID"],
-    groups: [
-      {
-        name: "Diamonds",
-        items: [
-          ["5 Diamonds", 984],
-          ["10 Diamonds", 1862]
-        ]
-      }
-    ]
-  }
-]
-
 /* ==================================
    DATA TRANSAKSI
 ================================== */
