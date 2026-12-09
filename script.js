@@ -206,6 +206,7 @@ const PRODUCTS = [
     ]
   }
 ];
+
 {
     id: "freefire",
     name: "Free Fire",
