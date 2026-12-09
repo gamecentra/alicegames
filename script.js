@@ -497,7 +497,7 @@ function goCheckout() {
       <h2 style="margin-top:15px">${rupiah(finalPrice)}</h2>
       <p class="muted">Status: Menunggu Konfirmasi</p>
 
-      <img class="qris-image" src="assets/payment/qris.jpg"
+      <img class="qris-image" src="qris.png"
         alt="QRIS Pembayaran"
         onerror="this.style.display='none'">
 
