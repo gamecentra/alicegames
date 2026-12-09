@@ -204,6 +204,23 @@ const PRODUCTS = [
         ]
       }
     ]
+  },
+
+  {
+    id: "freefire",
+    name: "Free Fire",
+    category: "game",
+    image: "ff.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Diamonds",
+        items: [
+          ["5 Diamonds", 984],
+          ["10 Diamonds", 1862]
+        ]
+      }
+    ]
   }
 ];
 
@@ -298,6 +315,7 @@ const promos = [
 ];
 
 let promoIndex = 0;
+
 setInterval(() => {
   promoIndex = (promoIndex + 1) % promos.length;
   document.getElementById("promoText").textContent = promos[promoIndex];
@@ -498,10 +516,10 @@ function goCheckout() {
       <p class="muted">Status: Menunggu Konfirmasi</p>
 
       <div class="qris-container">
-  <h3>SCAN QRIS</h3>
-  <img src="qris.png" alt="QRIS ALICE GAMES">
-  <p>Scan QRIS untuk melakukan pembayaran.</p>
-</div>
+        <h3>SCAN QRIS</h3>
+        <img src="qris.png" alt="QRIS ALICE GAMES">
+        <p>Scan QRIS untuk melakukan pembayaran.</p>
+      </div>
 
       <button class="primary-btn" onclick="confirmPayment('${order.id}')">
         Konfirmasi Pembayaran via WhatsApp
@@ -572,8 +590,6 @@ function renderHistory() {
 /* ==================================
    AKUN DAN BANTUAN
 ================================== */
-
-
 
 let authMode = "login";
 
@@ -664,7 +680,6 @@ async function submitAuth(event) {
   updateAccount();
 }
 
-
 async function logoutUser() {
   if (!supabaseClient) return;
 
@@ -692,7 +707,7 @@ async function updateAccount() {
     user ? user.email : "Belum login";
 }
 
-if (supabaseClient) {
+if (typeof supabaseClient !== "undefined" && supabaseClient) {
   supabaseClient.auth.onAuthStateChange(() => {
     setTimeout(updateAccount, 0);
   });
@@ -732,4 +747,4 @@ function openHelp() {
 
 renderCatalog();
 renderHistory();
-                                                                      
+                              
