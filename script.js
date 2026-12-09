@@ -269,8 +269,8 @@ function toggleMenu() {
 
 const banners = [
   "banner1.png",
-  "assets/banner/banner2.jpg",
-  "assets/banner/banner3.jpg"
+  "banner2.png",
+  "banner3.png"
 ];
 
 function renderBannerDots() {
