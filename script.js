@@ -279,8 +279,7 @@ const PRODUCTS = [
         ]
       },
     ]
-  }
-];.
+  },
 
  {
     id: "freefiremax",
