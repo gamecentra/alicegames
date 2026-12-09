@@ -577,56 +577,96 @@ function renderHistory() {
 ================================== */
 
 
-async function loginUser() {
+
+let authMode = "login";
+
+function loginUser() {
+  authMode = "login";
+  updateAuthModal();
+  document.getElementById("authModal").classList.add("show");
+}
+
+function registerUser() {
+  authMode = "register";
+  updateAuthModal();
+  document.getElementById("authModal").classList.add("show");
+}
+
+function closeAuth() {
+  document.getElementById("authModal").classList.remove("show");
+}
+
+function updateAuthModal() {
+  const isRegister = authMode === "register";
+
+  document.getElementById("authTitle").textContent =
+    isRegister ? "Buat Akun Baru" : "Selamat Datang!";
+
+  document.getElementById("authSubtitle").textContent =
+    isRegister
+      ? "Daftar dan nikmati layanan ALICE GAMES."
+      : "Masuk ke akun ALICE GAMES kamu.";
+
+  document.getElementById("nameField").style.display =
+    isRegister ? "block" : "none";
+
+  document.getElementById("authName").required = isRegister;
+
+  document.getElementById("authSubmit").textContent =
+    isRegister ? "DAFTAR SEKARANG" : "MASUK SEKARANG";
+
+  document.getElementById("authSwitch").innerHTML =
+    isRegister
+      ? 'Sudah punya akun? <button type="button" onclick="loginUser()">Masuk</button>'
+      : 'Belum punya akun? <button type="button" onclick="registerUser()">Daftar</button>';
+}
+
+async function submitAuth(event) {
+  event.preventDefault();
+
   if (!supabaseClient) {
     alert("Koneksi Supabase belum aktif.");
     return;
   }
 
-  const email = prompt("Masukkan email:");
-  if (!email) return;
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName").value.trim();
 
-  const password = prompt("Masukkan password:");
-  if (!password) return;
+  let result;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  if (authMode === "register") {
+    result = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { name },
+        emailRedirectTo: "https://alicegames.vercel.app"
+      }
+    });
+  } else {
+    result = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+  }
 
-  if (error) {
-    alert("Login gagal: " + error.message);
+  if (result.error) {
+    alert(result.error.message);
     return;
   }
 
-  alert("Berhasil login!");
+  if (authMode === "register") {
+    alert("Pendaftaran berhasil! Periksa email untuk verifikasi jika diminta.");
+    closeAuth();
+    return;
+  }
+
+  alert("Berhasil masuk ke ALICE GAMES!");
+  closeAuth();
   updateAccount();
 }
 
-async function registerUser() {
-  if (!supabaseClient) {
-    alert("Koneksi Supabase belum aktif.");
-    return;
-  }
-
-  const email = prompt("Masukkan email:");
-  if (!email) return;
-
-  const password = prompt("Buat password minimal 6 karakter:");
-  if (!password) return;
-
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    alert("Pendaftaran gagal: " + error.message);
-    return;
-  }
-
-  alert("Pendaftaran berhasil. Cek email jika diminta konfirmasi.");
-}
 
 async function logoutUser() {
   if (!supabaseClient) return;
