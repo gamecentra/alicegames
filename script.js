@@ -280,6 +280,82 @@ const PRODUCTS = [
       },
     ]
   }
+];.
+
+ {
+    id: "freefiremax",
+    name: "Free Fire Max",
+    category: "game",
+    image: "ffmax.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Diamonds",
+        items: [
+          ["5 Diamonds", 984],
+    ["10 Diamonds", 1862],
+    ["12 Diamonds", 1970],
+    ["20 Diamonds", 3618],
+    ["25 Diamonds", 4997],
+    ["30 Diamonds", 5661],
+    ["50 Diamonds", 7650],
+    ["55 Diamonds", 8360],
+    ["70 Diamonds", 9250],
+    ["80 Diamonds", 12254],
+    ["100 Diamonds", 14480],
+    ["120 Diamonds", 18132],
+    ["130 Diamonds", 19291],
+    ["140 Diamonds", 18850],
+    ["145 Diamonds", 21067],
+    ["150 Diamonds", 22049],
+    ["190 Diamonds", 27926],
+    ["200 Diamonds", 29885],
+    ["210 Diamonds", 30326],
+    ["280 Diamonds", 39679],
+    ["355 Diamonds", 47350],
+    ["420 Diamonds", 58866],
+    ["425 Diamonds", 59771],
+    ["475 Diamonds", 67607],
+    ["495 Diamonds", 69565],
+    ["500 Diamonds", 70543],
+    ["510 Diamonds", 72503],
+    ["545 Diamonds", 77401],
+    ["565 Diamonds", 79360],
+    ["600 Diamonds", 86218],
+    ["635 Diamonds", 89154],
+    ["720 Diamonds", 96000],
+    ["800 Diamonds", 113106],
+    ["860 Diamonds", 122540],
+    ["930 Diamonds", 132335],
+    ["1000 Diamonds", 142129],
+    ["1050 Diamonds", 146950],
+    ["1075 Diamonds", 156000],
+    ["1080 Diamonds", 152909],
+    ["1440 Diamonds", 204000],
+    ["1450 Diamonds", 205000],
+    ["2160 Diamonds", 303000],
+    ["2180 Diamonds", 305000],
+    ["7290 Diamonds", 986460],
+    ["36500 Diamonds", 5005000],
+    ["73100 Diamonds", 10010000]
+        ]
+      },
+       {
+        name: "Membership & level up pass",
+        items: [
+        ["Member Mingguan", 28200],
+    ["Member Bulanan", 91715],
+    ["BP Card", 46108],
+    ["Level Up Pass Level 6", 5598],
+    ["Level Up Pass Level 10", 9262],
+    ["Level Up Pass Level 15", 9262],
+    ["Level Up Pass Level 20", 9262],
+    ["Level Up Pass Level 25", 9262],
+    ["Level Up Pass Level 30", 15159]
+        ]
+      },
+    ]
+  }
 ];
    
 
