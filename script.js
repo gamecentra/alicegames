@@ -263,7 +263,21 @@ const PRODUCTS = [
     ["36500 Diamonds", 5005000],
     ["73100 Diamonds", 10010000]
         ]
-      }
+      },
+       {
+        name: "Membership & level up pass",
+        items: [
+        ["Member Mingguan", 28200],
+    ["Member Bulanan", 91715],
+    ["BP Card", 46108],
+    ["Level Up Pass Level 6", 5598],
+    ["Level Up Pass Level 10", 9262],
+    ["Level Up Pass Level 15", 9262],
+    ["Level Up Pass Level 20", 9262],
+    ["Level Up Pass Level 25", 9262],
+    ["Level Up Pass Level 30", 15159]
+        ]
+      },
     ]
   }
 ];
