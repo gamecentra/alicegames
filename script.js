@@ -277,10 +277,9 @@ const PRODUCTS = [
     ["Level Up Pass Level 25", 9262],
     ["Level Up Pass Level 30", 15159]
         ]
-      },
+      }
     ]
-  }
-]
+  },
 
    {
     id: "freefire max",
@@ -355,8 +354,7 @@ const PRODUCTS = [
         ]
       },
     ]
-  }
-],
+  },
 /* ==================================
    DATA TRANSAKSI
 ================================== */
