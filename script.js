@@ -576,12 +576,91 @@ function renderHistory() {
    AKUN DAN BANTUAN
 ================================== */
 
-function loginUser() {
-  alert("Fitur login Supabase dapat diaktifkan setelah konfigurasi Supabase diisi.");
+
+async function loginUser() {
+  if (!supabaseClient) {
+    alert("Koneksi Supabase belum aktif.");
+    return;
+  }
+
+  const email = prompt("Masukkan email:");
+  if (!email) return;
+
+  const password = prompt("Masukkan password:");
+  if (!password) return;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    alert("Login gagal: " + error.message);
+    return;
+  }
+
+  alert("Berhasil login!");
+  updateAccount();
 }
 
-function logoutUser() {
-  alert("Kamu sedang menggunakan mode pengunjung.");
+async function registerUser() {
+  if (!supabaseClient) {
+    alert("Koneksi Supabase belum aktif.");
+    return;
+  }
+
+  const email = prompt("Masukkan email:");
+  if (!email) return;
+
+  const password = prompt("Buat password minimal 6 karakter:");
+  if (!password) return;
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    alert("Pendaftaran gagal: " + error.message);
+    return;
+  }
+
+  alert("Pendaftaran berhasil. Cek email jika diminta konfirmasi.");
+}
+
+async function logoutUser() {
+  if (!supabaseClient) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Berhasil keluar.");
+  updateAccount();
+}
+
+async function updateAccount() {
+  if (!supabaseClient) return;
+
+  const { data } = await supabaseClient.auth.getUser();
+  const user = data.user;
+
+  document.getElementById("accountName").textContent =
+    user ? (user.user_metadata?.name || "Pengguna Alice") : "Pengunjung";
+
+  document.getElementById("accountEmail").textContent =
+    user ? user.email : "Belum login";
+}
+
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange(() => {
+    setTimeout(updateAccount, 0);
+  });
+
+  updateAccount();
 }
 
 function showSettings() {
