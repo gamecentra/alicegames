@@ -262,7 +262,6 @@ const PRODUCTS = [
     ["7290 Diamonds", 986460],
     ["36500 Diamonds", 5005000],
     ["73100 Diamonds", 10010000]
-  ],
         ]
       }
     ]
