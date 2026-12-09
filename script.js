@@ -152,7 +152,7 @@ const PRODUCTS = [
     id: "valorant",
     name: "Valorant",
     category: "pc",
-    image: "assets/gamepc/valorant.jpg",
+    image: "valorant.jpg",
     fields: ["Riot ID", "Tagline"],
     groups: [
       {
@@ -194,7 +194,7 @@ const PRODUCTS = [
     id: "wetv",
     name: "WeTV",
     category: "ent",
-    image: "assets/entertainment/wetv.jpg",
+    image: "wetv.jpg",
     fields: ["Email"],
     groups: [
       {
@@ -268,7 +268,7 @@ function toggleMenu() {
 ================================== */
 
 const banners = [
-  "assets/banner/banner1.png",
+  "banner1.png",
   "assets/banner/banner2.jpg",
   "assets/banner/banner3.jpg"
 ];
