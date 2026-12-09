@@ -497,14 +497,11 @@ function goCheckout() {
       <h2 style="margin-top:15px">${rupiah(finalPrice)}</h2>
       <p class="muted">Status: Menunggu Konfirmasi</p>
 
-      <img class="qris-image" src="qris.png"
-        alt="QRIS Pembayaran"
-        onerror="this.style.display='none'">
-
-      <p class="warning">
-        Silakan scan QRIS untuk melakukan pembayaran.
-        Setelah membayar, tekan tombol konfirmasi WhatsApp.
-      </p>
+      <div class="qris-container">
+  <h3>SCAN QRIS</h3>
+  <img src="qris.png" alt="QRIS ALICE GAMES">
+  <p>Scan QRIS untuk melakukan pembayaran.</p>
+</div>
 
       <button class="primary-btn" onclick="confirmPayment('${order.id}')">
         Konfirmasi Pembayaran via WhatsApp
