@@ -142,6 +142,55 @@
   <a class="help-float" href="https://wa.me/6283130951231"
      target="_blank" aria-label="Customer Service">✆</a>
 
+  
+<!-- POPUP AUTENTIKASI -->
+<div id="authModal" class="auth-overlay">
+  <div class="auth-box">
+
+    <button class="auth-close" onclick="closeAuth()">×</button>
+
+    <div class="auth-logo">AG</div>
+
+    <h2 id="authTitle">Selamat Datang!</h2>
+    <p id="authSubtitle">Masuk ke akun ALICE GAMES kamu.</p>
+
+    <form id="authForm" onsubmit="submitAuth(event)">
+
+      <div class="auth-field" id="nameField" style="display:none">
+        <label>Nama Lengkap</label>
+        <input id="authName" type="text"
+          placeholder="Masukkan nama kamu">
+      </div>
+
+      <div class="auth-field">
+        <label>Email</label>
+        <input id="authEmail" type="email"
+          placeholder="Masukkan email aktif" required>
+      </div>
+
+      <div class="auth-field">
+        <label>Password</label>
+        <input id="authPassword" type="password"
+          placeholder="Minimal 6 karakter" required>
+      </div>
+
+      <button class="auth-submit" id="authSubmit" type="submit">
+        MASUK SEKARANG
+      </button>
+    </form>
+
+    <p class="auth-switch" id="authSwitch">
+      Belum punya akun?
+      <button onclick="registerUser()">Daftar</button>
+    </p>
+
+    <p class="auth-footer">
+      Dengan melanjutkan, kamu menyetujui layanan ALICE GAMES.
+    </p>
+
+  </div>
+</div>
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="script.js"></script>
