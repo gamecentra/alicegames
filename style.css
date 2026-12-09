@@ -650,3 +650,30 @@ main {
   object-fit: contain;
   display: block;
 }
+.qris-container {
+  background: #ffffff;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid #dceeff;
+}
+
+.qris-container h3 {
+  color: #168bd0;
+  margin-bottom: 15px;
+}
+
+.qris-container img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 12px;
+}
+
+.qris-container p {
+  color: #52677a;
+  margin-top: 12px;
+}
