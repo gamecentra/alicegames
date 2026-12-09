@@ -18,7 +18,7 @@ const PRODUCTS = [
     id: "mobile-legends",
     name: "Mobile Legends",
     category: "game",
-    image: "assets/game/mobilelegends.jpg",
+    image: "mobilelegends.jpg",
     fields: ["User ID", "Zone ID"],
     groups: [
       {
