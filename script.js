@@ -1063,6 +1063,67 @@ const PRODUCTS = [
       }
     ]
   },
+   {
+  id: "pointblank",
+  name: "POINT BLANK",
+  category: "pc",
+  image: "pointblank.jpg",
+  fields: ["User ID"],
+  groups: [
+    {
+      name: "PB CASH",
+      items: [
+        ["1.200 PB Cash", 10340],
+        ["2.400 PB Cash", 20180],
+        ["6.000 PB Cash", 49700],
+        ["12.000 PB Cash", 98899],
+        ["24.000 PB Cash", 197297],
+        ["36.000 PB Cash", 295696],
+        ["60.000 PB Cash", 492494]
+      ]
+    }
+  ]
+},
+{
+  id: "leagueoflegends",
+  name: "LEAGUE OF LEGENDS (PC)",
+  category: "pc",
+  image: "leagueoflegends.jpg",
+  fields: ["Riot ID"],
+  groups: [
+    {
+      name: "RP",
+      items: [
+        ["575 RP", 58800],
+        ["1.380 RP", 136500],
+        ["2.800 RP", 272500],
+        ["4.500 RP", 427900],
+        ["6.500 RP", 602700],
+        ["13.500 RP", 1165900]
+      ]
+    }
+  ]
+},
+{
+  id: "marvelrivals",
+  name: "MARVEL RIVALS",
+  category: "pc",
+  image: "marvelrivals.jpg",
+  fields: ["User ID"],
+  groups: [
+    {
+      name: "LATTICES",
+      items: [
+        ["100 Lattices", 18565],
+        ["500 Lattices", 91023],
+        ["1.000 Lattices", 182935],
+        ["2.180 Lattices", 365569],
+        ["5.680 Lattices", 913469],
+        ["11.680 Lattices", 1826637]
+      ]
+    }
+  ]
+},
 ];
 
 /* ==================================
