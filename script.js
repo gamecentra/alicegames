@@ -1695,7 +1695,7 @@ const PRODUCTS = [
   id: "ragnarokxnextgeneration",
   name: "RAGNAROK X NEXT GENERATION",
   category: "game",
-  image: "ragnarokx.jpg",
+  image: "ragnarok.jpg",
   fields: ["User ID"],
   groups: [
     {
