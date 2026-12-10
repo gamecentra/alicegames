@@ -354,9 +354,40 @@ const PRODUCTS = [
         ]
       },
     ]
-  }
-];
+  },
    
+   {
+    id: "roblox",
+    name: "Roblox",
+    category: "game",
+    image: "roblox.jpg",
+    fields: ["Username"],
+    groups: [
+      {
+        name: "Robux",
+        items: [
+          ["50 Robux", 6500],
+          ["100 Robux", 12600],
+          ["200 Robux", 25200],
+          ["300 Robux", 37500],
+          ["400 Robux", 49800],
+          ["500 Robux", 62500],
+          ["600 Robux", 74800],
+          ["700 Robux", 87200],
+          ["800 Robux", 99800],
+          ["900 Robux", 112300],
+          ["1000 Robux", 124500],
+          ["1500 Robux", 187000],
+          ["2000 Robux", 250000],
+          ["2500 Robux", 311000],
+          ["3000 Robux", 373000],
+          ["4000 Robux", 497000],
+          ["5000 Robux", 625000]
+        ]
+      }
+    ]
+  },
+
 
 /* ==================================
    DATA TRANSAKSI
