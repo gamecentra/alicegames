@@ -1726,7 +1726,7 @@ const PRODUCTS = [
   id: "onepunchmanthestrongest",
   name: "ONE PUNCH MAN THE STRONGEST",
   category: "game",
-  image: "onepunchman.jpg",
+  image: "onepuchman.jpg",
   fields: ["User ID"],
   groups: [{
     name: "Kupon",
@@ -1745,7 +1745,7 @@ const PRODUCTS = [
   id: "wildrift",
   name: "LEAGUE OF LEGENDS: WILD RIFT",
   category: "game",
-  image: "wildrift.jpg",
+  image: "leagueoflegendswildrifts.jpg",
   fields: ["Riot ID"],
   groups: [{
     name: "Cores",
@@ -1781,7 +1781,7 @@ const PRODUCTS = [
   id: "tomandjerrychase",
   name: "TOM AND JERRY: CHASE",
   category: "game",
-  image: "tomandjerrychase.jpg",
+  image: "tomandjerry.jpg",
   fields: ["User ID"],
   groups: [{
     name: "Diamonds",
