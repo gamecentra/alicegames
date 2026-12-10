@@ -463,7 +463,7 @@ const PRODUCTS = [
     name: "EA SPORTS FC Mobile",
     category: "game",
     image: "fcmobile.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "FC Points",
@@ -496,7 +496,7 @@ const PRODUCTS = [
     name: "Vidio",
     category: "ent",
     image: "vidio.jpg",
-    fields: ["Email"],
+    fields: ["Email/Nomor"],
     groups: [
       {
         name: "Ultimate",
@@ -526,7 +526,7 @@ const PRODUCTS = [
     name: "Honor of Kings",
     category: "game",
     image: "hok.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "Tokens",
@@ -548,13 +548,7 @@ const PRODUCTS = [
     name: "Blood Strike",
     category: "game",
     image: "bloodstrike.jpg",
-    fields: [
-       { name: "Masukan User", type: "text", required: true },
-    {
-      name: "Server",
-      type: "select",
-      required: true,
-      options: ["Asia", "Europe", "NA/Americas", "LATAM/South America",],
+    fields: ["Masukan User", "Masukan Server"],
     groups: [
       {
         name: "Gold",
@@ -712,7 +706,7 @@ const PRODUCTS = [
     name: "Undawn",
     category: "game",
     image: "undawn.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "Kartu & Pass",
@@ -745,7 +739,7 @@ const PRODUCTS = [
     name: "Metal Slug Awakening",
     category: "game",
     image: "metalslug.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "Ruby",
@@ -784,7 +778,7 @@ const PRODUCTS = [
     name: "Captain Tsubasa Ace",
     category: "game",
     image: "captainstubasa.jpg",
-    fields: ["Masukan Dena aid"] ["Masukan Username"],
+    fields: ["Masukan Dena aid", "Masukan Username"],
     groups: [
       {
         name: "Golden Ball Pack",
@@ -807,15 +801,7 @@ const PRODUCTS = [
     name: "Be The King: Judge Destiny",
     category: "game",
     image: "betheking.jpg",
-    fields:[
-  { name: "UID", type: "text", required: true },
-    {
-      name: "Server",
-      type: "select",
-      required: true,
-      options: ["Asia01", "Asia02", "Asia03", "Asia04, "Asia05"]
-    }
-  ],
+    fields:["Masukan User", "Masukan Server"],
     groups: [
       {
         name: "Gold",
@@ -911,14 +897,7 @@ const PRODUCTS = [
     name: "Harry Potter: Magic Awakened",
     category: "game",
     image: "harrypotter.jpg",
-    fields: [
-       { name: "Masukan User", type: "text", required: true },
-    {
-      name: "Server",
-      type: "select",
-      required: true,
-      options: ["萬應室", "不死鳥", "ユニコーン", "니플러", "Ashwinder", "Erumpent",
-                "Sphinx", "Rougarou", "驺吾(海外加速区", "servertext_22001",],
+    fields: ["Masukan User", "Server"],
     groups: [
       {
         name: "Jewels",
@@ -961,7 +940,7 @@ const PRODUCTS = [
     name: "AFK Journey",
     category: "game",
     image: "afkjourney.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Account ID"],
     groups: [
       {
         name: "Dragon Crystals",
@@ -989,7 +968,7 @@ const PRODUCTS = [
     name: "Racing Master",
     category: "game",
     image: "racingmaster.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "Gems",
@@ -1013,7 +992,7 @@ const PRODUCTS = [
     name: "Onmyoji Arena",
     category: "game",
     image: "onmyoji.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan User ID"],
     groups: [
       {
         name: "Jade",
@@ -1032,7 +1011,7 @@ const PRODUCTS = [
     name: "MU Origin 2",
     category: "game",
     image: "muorigin2.jpg",
-    fields: ["User ID"],
+    fields: ["User ID", "Masukan Zone ID"],
     groups: [
       {
         name: "Badges",
@@ -1055,7 +1034,7 @@ const PRODUCTS = [
     name: "Mob Rush",
     category: "game",
     image: "mobrush.jpg",
-    fields: ["User ID"],
+    fields: ["User ID", "Masukan Zone ID"],
     groups: [
       {
         name: "Diamonds",
@@ -1110,7 +1089,7 @@ const PRODUCTS = [
   name: "LEAGUE OF LEGENDS (PC)",
   category: "pc",
   image: "leagueoflegends.jpg",
-  fields: ["Masuka Riot ID"],
+  fields: ["Masukan Riot ID"],
   groups: [
     {
       name: "RP",
@@ -1150,7 +1129,7 @@ const PRODUCTS = [
   name: "MU ORIGIN 3 SEA",
   category: "game",
   image: "muorigin3sea.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Divine Diamonds",
     items: [
@@ -1171,7 +1150,7 @@ const PRODUCTS = [
   name: "IDENTITY V",
   category: "game",
   image: "identityv.jpg",
-  fields: ["User ID"],
+  fields: ["User ID", "Pilih Server Asia/NA/EU"],
   groups: [{
     name: "Echoes",
     items: [
@@ -1211,7 +1190,7 @@ const PRODUCTS = [
   name: "RAINBOW SIX MOBILE",
   category: "game",
   image: "rainbowsixmobile.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [
     {
       name: "Platinum",
@@ -1242,7 +1221,7 @@ const PRODUCTS = [
   name: "CALL OF DUTY MOBILE ID",
   category: "game",
   image: "callofdutymobile.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Open ID"],
   groups: [{
     name: "CP",
     items: [
@@ -1262,7 +1241,7 @@ const PRODUCTS = [
   name: "SNOWBREAK CONTAINMENT ZONE",
   category: "game",
   image: "snowbreak.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "BitGold",
     items: [
@@ -1280,7 +1259,7 @@ const PRODUCTS = [
   name: "HONKAI IMPACT 3",
   category: "game",
   image: "honkaiimpact3.jpg",
-  fields: ["User ID"],
+  fields: ["Required"],
   groups: [
     {
       name: "Monthly Card",
@@ -1319,7 +1298,7 @@ const PRODUCTS = [
   name: "PATH TO NOWHERE",
   category: "game",
   image: "pathtonowhere.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [
     {
       name: "Ultracubes",
@@ -1358,7 +1337,7 @@ const PRODUCTS = [
   name: "HEAVEN BURNS RED",
   category: "game",
   image: "heavenburnsred.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Paid Quartz",
     items: [
@@ -1377,7 +1356,7 @@ const PRODUCTS = [
   name: "ARENA BREAKOUT",
   category: "game",
   image: "arenabreakout.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Open ID"],
   groups: [
     {
       name: "Bonds",
@@ -1405,7 +1384,7 @@ const PRODUCTS = [
   name: "LEGEND OF RUNETERRA",
   category: "game",
   image: "legendofruneterra.jpg",
-  fields: ["Riot ID"],
+  fields: ["Masukan Riot ID"],
   groups: [{
     name: "Coins",
     items: [
@@ -1423,7 +1402,7 @@ const PRODUCTS = [
   name: "LIFEAFTER",
   category: "game",
   image: "lifeafter.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Credits",
     items: [
@@ -1443,7 +1422,7 @@ const PRODUCTS = [
   name: "LOVE AND DEEPSPACE",
   category: "game",
   image: "loveanddeepspace.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Pass, Crystals & Pack",
     items: [
@@ -1463,7 +1442,7 @@ const PRODUCTS = [
   name: "WATCHER OF REALMS",
   category: "game",
   image: "watcherofrealms.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Masukan Zone ID"],
   groups: [{
     name: "W-Gold",
     items: [
@@ -1483,7 +1462,7 @@ const PRODUCTS = [
   name: "HONKAI: STAR RAIL",
   category: "game",
   image: "honkaistarrail.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID","Pilih Server"],
   groups: [{
     name: "Pass & Oneiric Shard",
     items: [
@@ -1502,7 +1481,7 @@ const PRODUCTS = [
   name: "ZENLESS ZONE ZERO",
   category: "game",
   image: "zenlesszonezero.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [
     {
       name: "Monochrome",
@@ -1523,7 +1502,7 @@ const PRODUCTS = [
   name: "SPEED DRIFTERS",
   category: "game",
   image: "speeddrifters.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -1542,7 +1521,7 @@ const PRODUCTS = [
   name: "TAMASHI RISE OF YOKAI",
   category: "game",
   image: "tamashi.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Sycee",
     items: [
@@ -1562,7 +1541,7 @@ const PRODUCTS = [
   name: "MARVEL DUEL",
   category: "game",
   image: "marvelduel.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Stardust & Iso-Gems",
     items: [
@@ -1578,7 +1557,7 @@ const PRODUCTS = [
   name: "GHOST STORY LOVE DESTINY",
   category: "game",
   image: "ghoststory.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Pass & Jade",
     items: [
@@ -1601,7 +1580,7 @@ const PRODUCTS = [
   name: "RAGNAROK ORIGIN",
   category: "game",
   image: "ragnarokorigin.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Secret Code", "Pilih Server", "Nickname"],
   groups: [{
     name: "Nyan Berry",
     items: [
@@ -1631,7 +1610,7 @@ const PRODUCTS = [
   name: "STATE OF SURVIVAL",
   category: "game",
   image: "stateofsurvival.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -1650,7 +1629,7 @@ const PRODUCTS = [
   name: "TEAMFIGHT TACTICS MOBILE",
   category: "game",
   image: "teamfighttactics.jpg",
-  fields: ["Riot ID"],
+  fields: ["Masukan Riot ID"],
   groups: [{
     name: "TFT Coins",
     items: [
@@ -1699,7 +1678,7 @@ const PRODUCTS = [
   name: "THE LORD OF THE RINGS: RISE TO WAR",
   category: "game",
   image: "lotrrisetowar.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Gems",
     items: [
@@ -1717,7 +1696,7 @@ const PRODUCTS = [
   name: "RAGNAROK X NEXT GENERATION",
   category: "game",
   image: "ragnarok.jpg",
-  fields: ["User ID"],
+  fields: ["Input Role ID", "Pilih Server"],
   groups: [
     {
       name: "Diamonds",
@@ -1748,7 +1727,7 @@ const PRODUCTS = [
   name: "ONE PUNCH MAN THE STRONGEST",
   category: "game",
   image: "onepuchman.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Masukan ID Server"],
   groups: [{
     name: "Kupon",
     items: [
@@ -1767,7 +1746,7 @@ const PRODUCTS = [
   name: "LEAGUE OF LEGENDS: WILD RIFT",
   category: "game",
   image: "leagueoflegendswildrifts.jpg",
-  fields: ["Riot ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Cores",
     items: [
@@ -1784,7 +1763,7 @@ const PRODUCTS = [
   name: "GROWTOPIA",
   category: "game",
   image: "growtopia.jpg",
-  fields: ["GrowID"],
+  fields: ["Masukan GrowID"],
   groups: [{
     name: "Gems & Subscription",
     items: [
@@ -1803,7 +1782,7 @@ const PRODUCTS = [
   name: "TOM AND JERRY: CHASE",
   category: "game",
   image: "tomandjerry.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -1823,7 +1802,7 @@ const PRODUCTS = [
   name: "HAGO",
   category: "game",
   image: "hago.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -1843,7 +1822,7 @@ const PRODUCTS = [
   name: "PUNISHING GRAY RAVEN",
   category: "game",
   image: "punishinggrayraven.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Role ID", "Pilih Server"],
   groups: [
     {
       name: "Android",
@@ -1878,7 +1857,7 @@ const PRODUCTS = [
   name: "PIXEL GUN 3D",
   category: "game",
   image: "pixelgun3d.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [
     {
       name: "Coins",
@@ -1939,7 +1918,7 @@ const PRODUCTS = [
   name: "ASTRA: KNIGHTS OF VEDA",
   category: "game",
   image: "astra.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Rubies",
     items: [
@@ -1957,7 +1936,7 @@ const PRODUCTS = [
   name: "LEGEND OF MUSHROOM: RUSH",
   category: "game",
   image: "legendofmushroom.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID", "Pilih Server"],
   groups: [{
     name: "Gems + Bonus Items",
     items: [
@@ -1977,7 +1956,7 @@ const PRODUCTS = [
   name: "HEROIC UNCLE KIM",
   category: "game",
   image: "heroicunclekim.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Items & Gems",
     items: [
@@ -1999,7 +1978,7 @@ const PRODUCTS = [
   name: "TOTAL FOOTBALL",
   category: "game",
   image: "totalfootball.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "TF Point Package",
     items: [
@@ -2022,7 +2001,7 @@ const PRODUCTS = [
   name: "POPPO LIVE",
   category: "ent",
   image: "poppo.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Coins",
     items: [
@@ -2080,7 +2059,7 @@ const PRODUCTS = [
   name: "BIGO LIVE",
   category: "ent",
   image: "bigo.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -2111,7 +2090,7 @@ const PRODUCTS = [
   name: "CHAMET",
   category: "ent",
   image: "chamet.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -2130,7 +2109,7 @@ const PRODUCTS = [
   name: "WESING",
   category: "ent",
   image: "wesing.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Kcoins",
     items: [
@@ -2149,7 +2128,7 @@ const PRODUCTS = [
   name: "SUGO: VOICE LIVE CHAT PARTY",
   category: "ent",
   image: "sugo.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Coins",
     items: [
@@ -2168,7 +2147,7 @@ const PRODUCTS = [
   name: "LITA",
   category: "ent",
   image: "lita.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Lita Coins",
     items: [
@@ -2186,7 +2165,7 @@ const PRODUCTS = [
   name: "LIVU",
   category: "ent",
   image: "livu.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [{
     name: "Coin",
     items: [
@@ -2203,10 +2182,10 @@ const PRODUCTS = [
 },
 {
   id: "likee",
-  name: "LIKE",
+  name: "LIKEE",
   category: "ent",
   image: "like.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Likee ID"],
   groups: [{
     name: "Diamonds",
     items: [
@@ -2232,7 +2211,7 @@ const PRODUCTS = [
   name: "STARMAKER GLOBAL",
   category: "ent",
   image: "starmaker.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan SID"],
   groups: [{
     name: "Coins + Bonus",
     items: [
