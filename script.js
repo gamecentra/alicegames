@@ -1821,7 +1821,7 @@ const PRODUCTS = [
   id: "punishinggrayraven",
   name: "PUNISHING GRAY RAVEN",
   category: "game",
-  image: "punishinggrayraven.jpg",
+  image: "",
   fields: ["User ID"],
   groups: [
     {
