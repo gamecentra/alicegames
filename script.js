@@ -554,7 +554,7 @@ const PRODUCTS = [
       name: "Server",
       type: "select",
       required: true,
-      options: ["Asia", "Europe", "NA/Americas", "LATAM/South America",]
+      options: ["Asia", "Europe", "NA/Americas", "LATAM/South America",],
     groups: [
       {
         name: "Gold",
@@ -918,7 +918,7 @@ const PRODUCTS = [
       type: "select",
       required: true,
       options: ["萬應室", "不死鳥", "ユニコーン", "니플러", "Ashwinder", "Erumpent",
-                "Sphinx", "Rougarou", "驺吾(海外加速区", "servertext_22001",]
+                "Sphinx", "Rougarou", "驺吾(海外加速区", "servertext_22001",],
     groups: [
       {
         name: "Jewels",
