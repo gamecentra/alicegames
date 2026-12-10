@@ -387,6 +387,110 @@ const PRODUCTS = [
       }
     ]
   },
+   {
+    id: "magicchess",
+    name: "Magic Chess: Go Go",
+    category: "game",
+    image: "mcgg.jpg",
+    fields: ["User ID", "Zone ID"],
+    groups: [
+      {
+        name: "Diamonds & Weekly Card",
+        items: [
+          ["5 Diamond", 1780],
+          ["Weekly Card", 31700],
+          ["12 Diamonds (11 + 1 Bonus)", 4303],
+          ["19 Diamonds (17 + 2 Bonus)", 6540],
+          ["28 Diamonds (25 + 3 Bonus)", 9524],
+          ["44 Diamonds (40 + 4 Bonus)", 15218],
+          ["59 Diamonds (53 + 6 Bonus)", 20000],
+          ["85 Diamonds (77 + 8 Bonus)", 29000],
+          ["170 Diamonds (154 + 16 Bonus)", 57836],
+          ["240 Diamonds (217 + 23 Bonus)", 81232],
+          ["296 Diamonds (256 + 40 Bonus)", 95878],
+          ["408 Diamonds (367 + 41 Bonus)", 137276],
+          ["568 Diamonds (503 + 65 Bonus)", 187999],
+          ["875 Diamonds (774 + 101 Bonus)", 288971],
+          ["2010 Diamonds (1708 + 302 Bonus)", 637916],
+          ["4830 Diamonds (4003 + 827 Bonus)", 1520959]
+        ]
+      },
+      {
+        name: "2X Recharge Bonus",
+        items: [
+          ["100 Diamonds (50 + 50 Bonus)", 18986],
+          ["300 Diamonds (150 + 150 Bonus) (1x/User)", 55841],
+          ["500 Diamonds (250 + 250 Bonus) (1x/User)", 92932],
+          ["1000 Diamonds (500 + 500 Bonus) (1x/User)", 186358]
+        ]
+      },
+      {
+        name: "Latest Bounty",
+        items: [
+          ["Lukas's Battle Bounty", 18786],
+          ["Battle for Discounts", 18786]
+        ]
+      }
+    ]
+  },
+  {
+    id: "pubgmobile",
+    name: "PUBG Mobile",
+    category: "game",
+    image: "pubg.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "UC",
+        items: [
+          ["60 UC", 16793],
+          ["120 UC", 33587],
+          ["600 UC + 60 Bonus", 170750],
+          ["3000 UC + 850 Bonus", 849915],
+          ["6000 UC + 2100 Bonus", 1698820],
+          ["12000 UC + 4200 Bonus", 3396740],
+          ["18000 UC + 6300 Bonus", 5094960],
+          ["24000 UC + 8400 Bonus", 6793180],
+          ["36000 UC + 12600 Bonus", 10189920],
+          ["48000 UC + 16800 Bonus", 13585960]
+        ]
+      }
+    ]
+  },
+  
+  {
+    id: "fcmobile",
+    name: "EA SPORTS FC Mobile",
+    category: "game",
+    image: "fcmobile.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "FC Points",
+        items: [
+          ["40 FC Points", 6900],
+          ["100 FC Points", 16200],
+          ["520 FC Points", 78000],
+          ["1070 FC Points", 156475],
+          ["2200 FC Points", 323250],
+          ["5750 FC Points", 784325],
+          ["12000 FC Points", 1569100]
+        ]
+      },
+      {
+        name: "Silver",
+        items: [
+          ["39 Silver", 6900],
+          ["99 Silver", 16200],
+          ["499 Silver", 78000],
+          ["999 Silver", 156475],
+          ["1999 Silver", 323250],
+          ["4999 Silver", 784325],
+          ["9999 Silver", 1569100]
+        ]
+      }
+    ]
+  },
 ];
 
 
