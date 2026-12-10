@@ -680,8 +680,390 @@ const PRODUCTS = [
       }
     ]
   },
-];
-
+{
+    id: "kingofavalon",
+    name: "King of Avalon",
+    category: "game",
+    image: "kingofavalon.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Diamonds",
+        items: [
+          ["500 Diamonds", 75975],
+          ["1000 Diamonds", 154075],
+          ["2000 Diamonds", 302443],
+          ["5000 Diamonds", 768330],
+          ["10000 Diamonds", 1520086],
+          ["50000 Diamonds", 7663318],
+          ["100000 Diamonds", 15196272]
+        ]
+      }
+    ]
+  },
+  {
+    id: "undawn",
+    name: "Undawn",
+    category: "game",
+    image: "undawn.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Kartu & Pass",
+        items: [
+          ["Kartu Mingguan", 28400],
+          ["Kartu Bulanan", 46800],
+          ["Dana Elit (REBATE LV 80)", 123400],
+          ["Glory Pass Premium", 139650]
+        ]
+      },
+      {
+        name: "RC",
+        items: [
+          ["RC x 80", 14900],
+          ["RC x 250", 43700],
+          ["RC x 450", 72500],
+          ["RC x 920", 143540],
+          ["RC x 1850", 287540],
+          ["RC x 2800", 431540],
+          ["RC x 4750", 719540],
+          ["RC x 9600", 1439540],
+          ["RC x 33000", 4800500],
+          ["RC x 66500", 9600500]
+        ]
+      }
+    ]
+  },
+  {
+    id: "metalslugawakening",
+    name: "Metal Slug Awakening",
+    category: "game",
+    image: "metalslug.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Ruby",
+        items: [
+          ["60 Ruby", 14000],
+          ["120 Ruby", 27500],
+          ["180 Ruby", 41000],
+          ["310 Ruby", 61800],
+          ["630 Ruby", 123000],
+          ["1300 Ruby", 245500],
+          ["3230 Ruby", 613000],
+          ["6500 Ruby", 1225500],
+          ["6500 Ruby x2", 2450500],
+          ["6500 Ruby x3", 3660500],
+          ["6500 Ruby x5", 6100500],
+          ["6500 Ruby x10", 12200500],
+          ["6500 Ruby x15", 17872250],
+          ["6500 Ruby x20", 23829500],
+          ["6500 Ruby x30", 35744000],
+          ["6500 Ruby x40", 47658500],
+          ["6500 Ruby x50", 59573000],
+          ["6500 Ruby x100", 119145500]
+        ]
+      },
+      {
+        name: "Kartu",
+        items: [
+          ["Kartu Bulanan", 61800],
+          ["Kartu Bulanan Premium", 123000]
+        ]
+      }
+    ]
+  },
+  {
+    id: "captainstubasaace",
+    name: "Captain Tsubasa Ace",
+    category: "game",
+    image: "captainstubasa.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Golden Ball Pack",
+        items: [
+          ["6 Golden Ball Pack", 1978],
+          ["60 + 3 Golden Ball Pack", 15284],
+          ["300 + 15 Golden Ball Pack", 73496],
+          ["680 + 35 Golden Ball Pack", 147416],
+          ["980 + 50 Golden Ball Pack", 230576],
+          ["1280 + 65 Golden Ball Pack", 304496],
+          ["1980 + 198 Golden Ball Pack", 443096],
+          ["3280 + 328 Golden Ball Pack", 738776],
+          ["6480 + 648 Golden Ball Pack", 1477976]
+        ]
+      }
+    ]
+  },
+  {
+    id: "betheking",
+    name: "Be The King: Judge Destiny",
+    category: "game",
+    image: "betheking.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Gold",
+        items: [
+          ["60 Gold", 13743],
+          ["300 Gold", 67796],
+          ["680 Gold", 135362],
+          ["2040 Gold", 403194],
+          ["3400 Gold", 673459],
+          ["6800 Gold", 1349121]
+        ]
+      },
+      {
+        name: "Ult Tokens",
+        items: [
+          ["60 Ult Tokens", 13743],
+          ["300 Ult Tokens", 67796],
+          ["680 Ult Tokens", 135362],
+          ["2040 Ult Tokens", 403194],
+          ["3400 Ult Tokens", 673459],
+          ["6800 Ult Tokens", 1349121],
+          ["20400 Ult Tokens", 4027443]
+        ]
+      }
+    ]
+  },
+  {
+    id: "topeleven",
+    name: "Top Eleven",
+    category: "game",
+    image: "topeleven.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Gems",
+        items: [
+          ["220 Gems", 751000]
+        ]
+      }
+    ]
+  },
+  {
+    id: "deltaforce",
+    name: "Delta Force",
+    category: "game",
+    image: "deltaforce.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Delta Coins",
+        items: [
+          ["18 + 1 Delta Coins", 5900],
+          ["30 + 2 Delta Coins", 8600],
+          ["60 + 3 Delta Coins", 16400],
+          ["300 + 36 Delta Coins", 79701],
+          ["420 + 62 Delta Coins", 109401],
+          ["680 + 105 Delta Coins", 153202],
+          ["1280 + 264 Delta Coins", 305603],
+          ["1680 + 385 Delta Coins", 381804],
+          ["3280 + 834 Delta Coins", 762808],
+          ["6480 + 1944 Delta Coins", 1525115],
+          ["12960 + 3888 Delta Coins", 3049730],
+          ["19440 + 5832 Delta Coins", 4574346]
+        ]
+      }
+    ]
+  },
+  {
+    id: "cloudsong",
+    name: "Cloud Song: Saga of Skywalkers",
+    category: "game",
+    image: "cloudsong.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Tickets",
+        items: [
+          ["0.99$ Tickets", 11803],
+          ["1.99$ Tickets", 19336],
+          ["2.99$ Tickets", 34406],
+          ["5.99$ Tickets", 68312],
+          ["11.99$ Tickets", 136123],
+          ["21.99$ Tickets", 271748],
+          ["29.99$ Tickets", 339560],
+          ["59.99$ Tickets", 678619],
+          ["99.99$ Tickets", 1356738]
+        ]
+      }
+    ]
+  },
+  {
+    id: "harrypotter",
+    name: "Harry Potter: Magic Awakened",
+    category: "game",
+    image: "harrypotter.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Jewels",
+        items: [
+          ["60 Jewels", 16916],
+          ["300 Jewels", 81554],
+          ["680 + 70 Jewels", 163634],
+          ["980 + 165 Jewels", 255974],
+          ["1280 + 270 Jewels", 338054],
+          ["1980 + 380 Jewels", 491954],
+          ["3280 + 780 Jewels", 820274],
+          ["6480 + 2000 Jewels", 1641074]
+        ]
+      }
+    ]
+  },
+  {
+    id: "arenaofvalor",
+    name: "Arena of Valor",
+    category: "game",
+    image: "aov.jpg",
+    fields: ["User ID", "Zone ID"],
+    groups: [
+      {
+        name: "Vouchers",
+        items: [
+          ["40 Vouchers", 10500],
+          ["90 Vouchers", 20500],
+          ["230 Vouchers", 50500],
+          ["470 Vouchers", 100500],
+          ["950 Vouchers", 200500],
+          ["1430 Vouchers", 300500],
+          ["2390 Vouchers", 500500]
+        ]
+      }
+    ]
+  },
+  {
+    id: "afkjourney",
+    name: "AFK Journey",
+    category: "game",
+    image: "afkjourney.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Dragon Crystals",
+        items: [
+          ["21 Dragon Crystals (20 + 1 Bonus)", 16124],
+          ["126 Dragon Crystals (120 + 6 Bonus)", 77644],
+          ["294 Dragon Crystals (280 + 14 Bonus)", 155764],
+          ["588 Dragon Crystals (560 + 28 Bonus)", 321769],
+          ["1554 Dragon Crystals (1480 + 74 Bonus)", 780724],
+          ["3150 Dragon Crystals (3000 + 150 Bonus)", 1561924]
+        ]
+      },
+      {
+        name: "Esperia Monthly",
+        items: [
+          ["Esperia Monthly - Classic Gazette", 77644],
+          ["Esperia Monthly - Premium Gazette", 243649],
+          ["Growth Bundle", 468244]
+        ]
+      }
+    ]
+  },
+  {
+    id: "racingmaster",
+    name: "Racing Master",
+    category: "game",
+    image: "racingmaster.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Gems",
+        items: [
+          ["70 + 4 Gems", 16500],
+          ["140 + 7 Gems", 32500],
+          ["210 + 11 Gems", 48500],
+          ["350 + 18 Gems", 79500],
+          ["700 + 35 Gems", 159500],
+          ["1000 + 50 Gems", 225500],
+          ["1400 + 70 Gems", 315500],
+          ["2100 + 105 Gems", 470500],
+          ["3400 + 170 Gems", 760500],
+          ["6600 + 330 Gems", 1469500]
+        ]
+      }
+    ]
+  },
+  {
+    id: "onmyojiarena",
+    name: "Onmyoji Arena",
+    category: "game",
+    image: "onmyoji.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Jade",
+        items: [
+          ["Jade 60", 15500],
+          ["Jade 200", 71500],
+          ["Jade 1280", 284000],
+          ["Jade 3280", 707000],
+          ["Jade 6480", 1450000]
+        ]
+      }
+    ]
+  },
+  {
+    id: "muorigin2",
+    name: "MU Origin 2",
+    category: "game",
+    image: "muorigin2.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Badges",
+        items: [
+          ["5 Badges", 5343],
+          ["70 Badges", 10187],
+          ["109 Badges", 15635],
+          ["195 Badges", 27743],
+          ["325 Badges", 45904],
+          ["951 Badges", 133687],
+          ["1621 Badges", 227522],
+          ["5401 Badges", 757241],
+          ["17283 Badges", 2422071]
+        ]
+      }
+    ]
+  },
+  {
+    id: "mobrush",
+    name: "Mob Rush",
+    category: "game",
+    image: "mobrush.jpg",
+    fields: ["User ID"],
+    groups: [
+      {
+        name: "Diamonds",
+        items: [
+          ["100 Diamonds", 16593],
+          ["300 Diamonds", 48778],
+          ["500 Diamonds", 80964],
+          ["1000 Diamonds", 161428],
+          ["2000 Diamonds", 322356],
+          ["3000 Diamonds", 483284],
+          ["5000 Diamonds", 805140],
+          ["10000 Diamonds", 1609780]
+        ]
+      },
+      {
+        name: "Pack & Benefits",
+        items: [
+          ["Top Value Pack", 5328],
+          ["Super Value Hero Pack", 16593],
+          ["Diamond Benefits Weekly", 19811],
+          ["Diamond Benefits Monthly", 39123],
+          ["Account Growth Fund (Normal)", 48778],
+          ["Account Growth Fund (Advanced)", 129242],
+          ["BattlePass", 80964]
+        ]
+      }
+    ]
+  },
+],
 
 /* ==================================
    DATA TRANSAKSI
