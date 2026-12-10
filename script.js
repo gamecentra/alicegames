@@ -548,7 +548,13 @@ const PRODUCTS = [
     name: "Blood Strike",
     category: "game",
     image: "bloodstrike.jpg",
-    fields: ["User ID"],
+    fields: [
+       { name: "Masukan User", type: "text", required: true },
+    {
+      name: "Server",
+      type: "select",
+      required: true,
+      options: ["Asia", "Europe", "NA/Americas", "LATAM/South America",]
     groups: [
       {
         name: "Gold",
@@ -589,7 +595,7 @@ const PRODUCTS = [
     name: "Football Dreams Be A Pro",
     category: "game",
     image: "footballdreams.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Code ID"],
     groups: [
       {
         name: "Supreme Tokens",
@@ -618,7 +624,7 @@ const PRODUCTS = [
     name: "Ragnarok M Classic",
     category: "game",
     image: "ragnarok.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Caracter ID"],
     groups: [
       {
         name: "Zeny",
@@ -648,7 +654,7 @@ const PRODUCTS = [
     name: "ZEPETO",
     category: "game",
     image: "zepeto.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Username"],
     groups: [
       {
         name: "Zems",
@@ -778,7 +784,7 @@ const PRODUCTS = [
     name: "Captain Tsubasa Ace",
     category: "game",
     image: "captainstubasa.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Dena aid"] ["Masukan Username"],
     groups: [
       {
         name: "Golden Ball Pack",
@@ -801,7 +807,15 @@ const PRODUCTS = [
     name: "Be The King: Judge Destiny",
     category: "game",
     image: "betheking.jpg",
-    fields: ["User ID"],
+    fields:[
+  { name: "UID", type: "text", required: true },
+    {
+      name: "Server",
+      type: "select",
+      required: true,
+      options: ["Asia01", "Asia02", "Asia03", "Asia04, "Asia05"]
+    }
+  ],
     groups: [
       {
         name: "Gold",
@@ -833,7 +847,7 @@ const PRODUCTS = [
     name: "Top Eleven",
     category: "game",
     image: "topeleven.jpg",
-    fields: ["User ID"],
+    fields: ["Masukan Manager ID"],
     groups: [
       {
         name: "Gems",
@@ -874,7 +888,7 @@ const PRODUCTS = [
     name: "Cloud Song: Saga of Skywalkers",
     category: "game",
     image: "cloudsong.jpg",
-    fields: ["User ID"],
+    fields: ["Role ID (ex.1111_BBPS_1"],
     groups: [
       {
         name: "Tickets",
@@ -897,7 +911,14 @@ const PRODUCTS = [
     name: "Harry Potter: Magic Awakened",
     category: "game",
     image: "harrypotter.jpg",
-    fields: ["User ID"],
+    fields: [
+       { name: "Masukan User", type: "text", required: true },
+    {
+      name: "Server",
+      type: "select",
+      required: true,
+      options: ["萬應室", "不死鳥", "ユニコーン", "니플러", "Ashwinder", "Erumpent",
+                "Sphinx", "Rougarou", "驺吾(海外加速区", "servertext_22001",]
     groups: [
       {
         name: "Jewels",
@@ -1068,7 +1089,7 @@ const PRODUCTS = [
   name: "POINT BLANK",
   category: "pc",
   image: "pointblank.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan Username"],
   groups: [
     {
       name: "PB CASH",
@@ -1089,7 +1110,7 @@ const PRODUCTS = [
   name: "LEAGUE OF LEGENDS (PC)",
   category: "pc",
   image: "leagueoflegends.jpg",
-  fields: ["Riot ID"],
+  fields: ["Masuka Riot ID"],
   groups: [
     {
       name: "RP",
@@ -1109,7 +1130,7 @@ const PRODUCTS = [
   name: "MARVEL RIVALS",
   category: "pc",
   image: "marvelrivals.jpg",
-  fields: ["User ID"],
+  fields: ["Masukan User ID"],
   groups: [
     {
       name: "LATTICES",
