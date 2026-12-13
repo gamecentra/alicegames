@@ -101,7 +101,7 @@ const PRODUCTS = [
       {
         name: "Weekly Diamond Pass & Bundle",
         items: [
-          ["Weekly Diamond Pass", 30490],
+          ["Weekly Diamond Pass", 29998],
           ["Weekly Diamond Pass x2", 62990],
           ["Weekly Diamond Pass x3", 93990],
           ["Weekly Elite Bundle", 17317],
